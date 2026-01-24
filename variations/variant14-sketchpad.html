@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Sketch Pad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Patrick+Hand&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --paper-color: #fcfcfc;
+            --pencil-color: #444;
+            --grid-color: #e0e0e0;
+            --highlight-color: #ffeb3b;
+            /* Highlighter yellow */
+            --accent-color: #ff5252;
+            /* Red correction pen */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Patrick Hand', cursive;
+            /* Slightly more readable body font */
+            background-color: var(--paper-color);
+            background-image:
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--pencil-color);
+            line-height: 1.6;
+            font-size: 1.2rem;
+            overflow-x: hidden;
+        }
+
+        /* Scribble effects */
+        .scribble-box {
+            border: 2px solid var(--pencil-color);
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease;
+        }
+
+        .scribble-box:hover {
+            transform: scale(1.01) rotate(-0.5deg);
+            border-color: #222;
+        }
+
+        .header {
+            padding: 3rem 0;
+            background: white;
+            border-bottom: 3px solid var(--pencil-color);
+            /* Zigzag border bottom */
+            position: relative;
+            background-image: radial-gradient(#ddd 10%, transparent 10%);
+            background-position: 0 0;
+            background-size: 10px 10px;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(45deg, transparent 33.333%, var(--paper-color) 33.333%, var(--paper-color) 66.667%, transparent 66.667%),
+                linear-gradient(-45deg, transparent 33.333%, var(--paper-color) 33.333%, var(--paper-color) 66.667%, transparent 66.667%);
+            background-size: 20px 20px;
+        }
+
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .logo {
+            filter: grayscale(100%) contrast(120%);
+            opacity: 0.9;
+            height: 180px;
+            margin-bottom: 1rem;
+            mix-blend-mode: multiply;
+        }
+
+        h1 {
+            font-family: 'Architects Daughter', cursive;
+            font-size: 3.5rem;
+            color: var(--pencil-color);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            transform: rotate(-2deg);
+            display: inline-block;
+            border-bottom: 2px dashed var(--accent-color);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        h2 {
+            font-family: 'Architects Daughter', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            display: inline-block;
+            position: relative;
+        }
+
+        /* Marker highlight effect for H2 */
+        h2::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            right: -10px;
+            top: 50%;
+            bottom: 5px;
+            background: var(--highlight-color);
+            z-index: -1;
+            transform: rotate(-1deg);
+            opacity: 0.6;
+            border-radius: 4px;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        .section {
+            margin-bottom: 5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .stat-number {
+            font-family: 'Architects Daughter', cursive;
+            font-size: 4rem;
+            font-weight: bold;
+            display: block;
+            color: var(--pencil-color);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+            display: block;
+        }
+
+        /* Circle stats */
+        .stat-circle {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid var(--pencil-color);
+            border-radius: 50% 45% 55% 40% / 40% 55% 45% 60%;
+            /* Imperfect circle */
+        }
+
+        .phases {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .phases {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .phase-card {
+            background: white;
+            padding: 2rem;
+            position: relative;
+            /* Post-it Note look? Or just card? Let's go sketch card */
+            border: 2px solid var(--pencil-color);
+            box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Tape effect */
+        .tape {
+            background-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(1px);
+            /* Slight blur usually looks like tape */
+            border-left: 1px dashed rgba(0, 0, 0, 0.1);
+            border-right: 1px dashed rgba(0, 0, 0, 0.1);
+
+            /* Actually simple CSS tape */
+            background: rgba(230, 230, 230, 0.5);
+            width: 100px;
+            height: 30px;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%) rotate(2deg);
+            z-index: 2;
+            opacity: 0.7;
+        }
+
+        .phase-card:nth-child(even) .tape {
+            transform: translateX(-50%) rotate(-1.5deg);
+        }
+
+        .phase-card h4 {
+            font-family: 'Architects Daughter', cursive;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-decoration: underline;
+            text-decoration-style: wavy;
+            text-decoration-color: var(--accent-color);
+        }
+
+        .action-button {
+            display: inline-block;
+            background: transparent;
+            color: var(--pencil-color);
+            font-family: 'Architects Daughter', cursive;
+            font-size: 1.4rem;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border: 3px solid var(--pencil-color);
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            transition: all 0.2s;
+            margin: 0.5rem;
+        }
+
+        .action-button:hover {
+            transform: scale(1.05) rotate(-1deg);
+            background: var(--highlight-color);
+            border-color: black;
+            color: black;
+        }
+
+        .action-button.primary {
+            background: var(--pencil-color);
+            color: white;
+            border-radius: 5px;
+            /* Different shape for primary */
+            /* Actually lets stick to sketch style */
+            background: transparent;
+            font-weight: bold;
+            border-width: 4px;
+        }
+
+        .action-button.primary:hover {
+            background: var(--pencil-color);
+            color: white;
+        }
+
+        .links-grid {
+            text-align: center;
+        }
+
+        .form-sketch {
+            background: white;
+            padding: 2rem;
+            border: 2px solid var(--pencil-color);
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        /* Spiral binding effect */
+        .form-sketch::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: -20px;
+            bottom: -20px;
+            width: 30px;
+            background: repeating-linear-gradient(45deg,
+                    transparent,
+                    transparent 10px,
+                    #333 10px,
+                    #333 14px);
+            /* This is a bit complex for CSS alone, let's keep it simple - maybe just holes */
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-family: 'Architects Daughter';
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 0.8rem;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.2rem;
+            border: none;
+            border-bottom: 2px dashed var(--pencil-color);
+            background: transparent;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-bottom-style: solid;
+            background: rgba(255, 235, 59, 0.1);
+        }
+
+        button[type="submit"] {
+            background: transparent;
+            border: 3px solid var(--pencil-color);
+            font-family: 'Architects Daughter', cursive;
+            font-size: 1.5rem;
+            padding: 0.5rem 2rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        button[type="submit"]:hover {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            font-family: 'Patrick Hand', cursive;
+            color: #666;
+            border-top: 1px solid #ccc;
+        }
+
+        /* Arrows and doodles (CSS Shapes) */
+        .arrow-down {
+            width: 20px;
+            height: 20px;
+            border-right: 3px solid var(--pencil-color);
+            border-bottom: 3px solid var(--pencil-color);
+            transform: rotate(45deg);
+            margin: 0 auto;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <img src="../images/logo-sydney-tabletop-association.png" alt="Sydney Tabletop Association Logo"
+                class="logo">
+            <h1>Sydney Tabletop Association</h1>
+            <span class="tagline">From Idea to Tabletop!</span>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section class="section" style="text-align: center;">
+            <div class="scribble-box">
+                <h2>Tabletop Tuesdays</h2>
+                <p>Since 2018, we've been sketching out the future of games in Sydney. A community for designers,
+                    playtesters, and dreamers.</p>
+                <div class="arrow-down"></div>
+            </div>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-circle">
+                <span class="stat-number">550+</span>
+                <span class="stat-label">Designers</span>
+            </div>
+            <div class="stat-circle">
+                <span class="stat-number">6+</span>
+                <span class="stat-label">Years</span>
+            </div>
+            <div class="stat-circle">
+                <span class="stat-number">10+</span>
+                <span class="stat-label">Published</span>
+            </div>
+        </div>
+
+        <section class="section">
+            <h2>The Game Journey</h2>
+            <div class="phases">
+                <div class="phase-card">
+                    <div class="tape"></div>
+                    <h4>1. Rough Draft</h4>
+                    <p>Early ideas. Bring your index cards and barely-readable notes. We playtest the core mechanics.
+                    </p>
+                </div>
+                <div class="phase-card">
+                    <div class="tape"></div>
+                    <h4>2. Prototype</h4>
+                    <p>Refine your game. Middle stages where art starts to appear and rules solidify.</p>
+                </div>
+                <div class="phase-card">
+                    <div class="tape"></div>
+                    <h4>3. Final Polish</h4>
+                    <p>Mature designs ready for blindly playtesting and publisher pitching.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="text-align: center;">
+            <h2>Join the Sketch</h2>
+            <p>Connect with us every Tuesday.</p>
+            <div class="links-grid">
+                <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" target="_blank" class="action-button">Meetup
+                    Group</a>
+                <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" target="_blank"
+                    class="action-button">Facebook</a>
+                <a href="https://aftergame.app/groups/tabletop-tuesdays-7229" target="_blank"
+                    class="action-button">Aftergame</a>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Partners & Friends</h2>
+            <div class="scribble-box" style="transform: rotate(1deg);">
+                <p><strong>Tabletop Game Designers Australia (TGDA)</strong></p>
+                <p>We are a proud chapter of the national community.</p>
+                <div style="margin-top: 1rem; text-align: center;">
+                    <a href="https://tgda.org.au/" target="_blank" class="action-button">Visit TGDA</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Contact Us</h2>
+            <form class="form-sketch">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" placeholder="Your name here...">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="email@address.com">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea rows="4" placeholder="What's on your mind?"></textarea>
+                </div>
+                <button type="submit">Drop a Note</button>
+            </form>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Sydney Tabletop Association. <br> sketched with <span style="color:red;">&hearts;</span> in
+            Sydney.</p>
+    </footer>
+
+</body>
+
+</html>

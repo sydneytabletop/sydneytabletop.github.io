@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - The Classic Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --deep-teal: #004d40;
+            --cream: #fff8e1;
+            --copper: #bcaaa4;
+            /* Muted copper/rose goldish */
+            --gold: #c5a065;
+            --text-dark: #1a2725;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--deep-teal);
+            color: var(--cream);
+            line-height: 1.8;
+            border: 20px solid var(--deep-teal);
+            /* Frame effect */
+            min-height: 100vh;
+        }
+
+        .main-frame {
+            background-color: var(--deep-teal);
+            border: 2px solid var(--gold);
+            margin: 10px;
+            padding: 5px;
+            box-shadow: 0 0 0 5px var(--deep-teal), 0 0 0 7px var(--gold);
+        }
+
+        .inner-content {
+            background: var(--cream);
+            color: var(--text-dark);
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        /* Decorative Corners (CSS only) */
+        .corner {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--gold);
+            z-index: 10;
+        }
+
+        .corner-tl {
+            top: 10px;
+            left: 10px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .corner-tr {
+            top: 10px;
+            right: 10px;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .corner-bl {
+            bottom: 10px;
+            left: 10px;
+            border-right: none;
+            border-top: none;
+        }
+
+        .corner-br {
+            bottom: 10px;
+            right: 10px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: var(--gold);
+            margin: 2rem auto 0;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--deep-teal);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .tagline {
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--gold);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section {
+            margin-bottom: 6rem;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--deep-teal);
+            text-align: center;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid var(--gold);
+            border-bottom: 1px solid var(--gold);
+            padding: 2rem 0;
+            margin: 3rem 0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--deep-teal);
+            display: block;
+        }
+
+        .stat-desc {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #666;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feature-card {
+            border: 1px solid #ddd;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .feature-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 77, 64, 0.1);
+        }
+
+        .feature-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--deep-teal);
+        }
+
+        .btn-elegant {
+            display: inline-block;
+            background: var(--deep-teal);
+            color: var(--cream);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            transition: background 0.3s;
+            border: 1px solid var(--deep-teal);
+            margin: 0.5rem;
+        }
+
+        .btn-elegant:hover {
+            background: transparent;
+            color: var(--deep-teal);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--deep-teal);
+            border: 1px solid var(--deep-teal);
+        }
+
+        .btn-outline:hover {
+            background: var(--deep-teal);
+            color: var(--cream);
+        }
+
+        .link-container {
+            text-align: center;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--gold);
+            padding: 1rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--deep-teal);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #aaa;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-bottom: 2px solid var(--deep-teal);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            font-size: 0.8rem;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-frame">
+        <div class="inner-content">
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
+
+            <div class="container">
+                <header class="header">
+                    <div class="tagline">Est. 2018 &bull; Sydney, Australia</div>
+                    <h1>Sydney Tabletop<br>Association</h1>
+                    <div style="font-style: italic; color: #666; margin-top: 1rem;">The Premier Society for Game
+                        Designers</div>
+                </header>
+
+                <div class="stats-row">
+                    <div class="stat">
+                        <span class="stat-num">500+</span>
+                        <span class="stat-desc">Artisans</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">VI</span>
+                        <span class="stat-desc">Years</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">X+</span>
+                        <span class="stat-desc">Masterpieces</span>
+                    </div>
+                </div>
+
+                <section class="section">
+                    <h2>The Design Journey</h2>
+                    <div class="card-grid">
+                        <div class="feature-card">
+                            <h4>I. The Concept</h4>
+                            <p>Where all great endeavors begin. Rudimentary sketches and mechanics are proposed to the
+                                committee.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>II. The Prototype</h4>
+                            <p>Rigorous testing and refinement. The game begins to take shape through community
+                                feedback.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>III. The Release</h4>
+                            <p>A polished product ready for the world. Celebrate your achievement with fellow creators.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2>Join the Society</h2>
+                    <div class="link-container">
+                        <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" target="_blank"
+                            class="btn-elegant">Meetup</a>
+                        <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" target="_blank"
+                            class="btn-elegant btn-outline">Facebook</a>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2>Correspondence</h2>
+                    <form>
+                        <input type="text" placeholder="Your Name">
+                        <input type="email" placeholder="Your Email Address">
+                        <textarea rows="2" placeholder="Your Message"></textarea>
+                        <button type="submit" class="btn-elegant">Send Message</button>
+                    </form>
+                </section>
+
+                <footer>
+                    &copy; 2025 Sydney Tabletop Association. A Legacy of Gaming.
+                </footer>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

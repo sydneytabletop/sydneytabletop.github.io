@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Prototype Phase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Permanent+Marker&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --cardboard: #dcbfa6;
+            --cardboard-dark: #c5a88d;
+            --marker-black: #2a2a2a;
+            --marker-red: #d32f2f;
+            --tape-color: rgba(255, 255, 255, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier Prime', monospace;
+            background-color: var(--cardboard);
+            /* Add noise texture/grain if possible, but color is fine for now */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+            color: var(--marker-black);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Cardboard pieces */
+        .cardboard-box {
+            background: #e6cbb2;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1), inset 0 0 40px rgba(0, 0, 0, 0.05);
+            border: 1px solid #bba085;
+        }
+
+        /* Corrugated edges effect */
+        .fluted-edge {
+            position: absolute;
+            left: -10px;
+            top: 10px;
+            bottom: 10px;
+            width: 10px;
+            background: repeating-linear-gradient(90deg,
+                    #bba085,
+                    #bba085 2px,
+                    #9e846b 2px,
+                    #9e846b 4px);
+        }
+
+        .header {
+            text-align: center;
+            padding: 3rem 1rem;
+            position: relative;
+        }
+
+        .logo {
+            filter: sepia(0.5) contrast(1.2);
+            mix-blend-mode: multiply;
+            max-width: 200px;
+            transform: rotate(-2deg);
+        }
+
+        h1 {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 4rem;
+            line-height: 1;
+            margin: 1rem 0;
+            transform: rotate(-1deg);
+            color: var(--marker-black);
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+        }
+
+        .tagline {
+            background: white;
+            padding: 0.5rem 1rem;
+            display: inline-block;
+            font-weight: bold;
+            transform: rotate(1deg);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            font-size: 1.2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1rem;
+            text-align: center;
+            transform: rotate(var(--angle, 0deg));
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            margin: 1rem;
+        }
+
+        .stats-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tape-strip {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 35px;
+            background: rgba(255, 255, 230, 0.4);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.3);
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+            mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%'><rect x='0' y='0' width='100%' height='100%' fill='black'/></svg>");
+            /* Placeholder for torn effect if I had one */
+        }
+
+        /* Messy marker circle */
+        .circle-marker {
+            border: 4px solid var(--marker-red);
+            border-radius: 50% 45% 55% 42%;
+            padding: 1rem;
+            margin: 1rem 0;
+            display: inline-block;
+            color: var(--marker-red);
+            font-weight: bold;
+            font-size: 2rem;
+        }
+
+        h2 {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 2.5rem;
+            border-bottom: 4px solid var(--marker-black);
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            padding-right: 2rem;
+        }
+
+        .phase {
+            background: #fff;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .phase h4 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .links-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .button-cutout {
+            background: var(--marker-black);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            clip-path: polygon(0% 5%, 5% 0%, 95% 0%, 100% 5%,
+                    100% 95%, 95% 100%, 5% 100%, 0% 95%);
+            /* Snipped corners */
+            transition: transform 0.1s;
+        }
+
+        .button-cutout:hover {
+            transform: scale(1.02);
+            background: #000;
+        }
+
+        .hero-text {
+            border: 2px dashed #000;
+            padding: 2rem;
+            margin: 2rem 0;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Post-it style */
+        .sticky-note {
+            background: #fff740;
+            padding: 1.5rem;
+            width: 250px;
+            color: #333;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+            font-family: 'Permanent Marker', cursive;
+            transform: rotate(2deg);
+            float: right;
+            margin: 0 0 1rem 1rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 2rem;
+            background: #333;
+            color: #ccc;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid #555;
+            padding: 1rem;
+            font-family: 'Courier Prime', monospace;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="header">
+            <!-- Emulating a stamped logo -->
+            <h1 style="color: rgba(40,40,40,0.8);">SYDNEY<br>TABLETOP</h1>
+            <div class="tagline">PROTOTYPE #2025: TUESDAY EDITION</div>
+        </header>
+
+        <section class="cardboard-box">
+            <div class="fluted-edge"></div>
+            <div class="hero-text">
+                <h2>About Us</h2>
+                <p>We are a community of makers. We cut cardboard, scribble on cards, and test mechanics until they
+                    break (and then fix them).</p>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card" style="--angle: -2deg">
+                    <div class="tape-strip"></div>
+                    <strong>550+</strong><br>Designers
+                </div>
+                <div class="stat-card" style="--angle: 3deg">
+                    <div class="tape-strip"></div>
+                    <strong>6+</strong><br>Years
+                </div>
+                <div class="stat-card" style="--angle: -1deg">
+                    <div class="tape-strip"></div>
+                    <strong>10+</strong><br>Published
+                </div>
+            </div>
+        </section>
+
+        <div class="sticky-note">
+            Don't forget to bring your prototype this Tuesday!
+        </div>
+
+        <section class="cardboard-box">
+            <div class="tape-strip" style="width: 150px; left: 20%; top: -20px; transform: rotate(-1deg);"></div>
+            <h2>Process</h2>
+            <div class="phase">
+                <h4>Phase 1: Idea</h4>
+                <p>Scribbles on napkins. Index cards.</p>
+            </div>
+            <div class="phase">
+                <h4>Phase 2: Playtest</h4>
+                <p>Break it. Fix it. Repeat.</p>
+            </div>
+            <div class="phase">
+                <h4>Phase 3: Polish</h4>
+                <p>Real art. Rulebooks that make sense.</p>
+            </div>
+        </section>
+
+        <section class="cardboard-box">
+            <h2>Join Us</h2>
+            <div class="links-grid">
+                <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" target="_blank"
+                    class="button-cutout">Meetup</a>
+                <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" target="_blank"
+                    class="button-cutout">Facebook Group</a>
+                <a href="https://forms.gle/Ef6Fu47FtdQke9w29" target="_blank" class="button-cutout"
+                    style="background:#444;">Check-in Form</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>Contact</h2>
+            <form style="background: white; padding: 2rem; border: 2px dashed #999;">
+                <label>Name</label>
+                <input type="text">
+                <label>Message</label>
+                <textarea rows="4"></textarea>
+                <button type="submit" class="button-cutout">Send Feedback</button>
+            </form>
+        </section>
+
+    </div>
+
+    <footer>
+        &copy; 2025 Sydney Tabletop Association. Made with recycled pixels.
+    </footer>
+
+</body>
+
+</html>

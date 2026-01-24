@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Bauhaus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #e62b1e;
+            --blue: #0053a0;
+            --yellow: #fcd116;
+            --black: #1a1a1a;
+            --bg: #f4f4f4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'League Spartan', sans-serif;
+            background-color: var(--bg);
+            color: var(--black);
+            line-height: 1.2;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            min-height: 100vh;
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            background: var(--black);
+            color: var(--bg);
+            padding: 4rem 2rem;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Bauhaus geometric decoration */
+        .circle {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--red);
+            border-radius: 50%;
+            top: -100px;
+            right: -50px;
+            mix-blend-mode: exclusion;
+        }
+
+        .square {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: var(--blue);
+            bottom: 20px;
+            left: 20%;
+            mix-blend-mode: screen;
+            transform: rotate(45deg);
+        }
+
+        h1 {
+            font-size: 8vw;
+            line-height: 0.8;
+            font-weight: 900;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-left: 2rem;
+            z-index: 2;
+        }
+
+        .sidebar {
+            grid-column: 1 / 4;
+            background: var(--yellow);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .main-content {
+            grid-column: 4 / -1;
+            padding: 4rem;
+            background: white;
+            border-left: 10px solid var(--blue);
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                display: block;
+            }
+
+            h1 {
+                font-size: 4rem;
+            }
+        }
+
+        h2 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            border-bottom: 5px solid var(--black);
+            display: inline-block;
+        }
+
+        .stat-block {
+            background: var(--black);
+            color: white;
+            padding: 2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .stat-block:hover {
+            transform: translate(5px, -5px);
+            background: var(--red);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .phase-item {
+            border: 2px solid var(--black);
+            padding: 2rem;
+        }
+
+        .phase-item h4 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            background: var(--blue);
+            color: white;
+            display: inline-block;
+            padding: 0 10px;
+        }
+
+        .btn-bauhaus {
+            display: block;
+            background: white;
+            border: 4px solid var(--black);
+            padding: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--black);
+            margin-bottom: 1rem;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .btn-bauhaus:hover {
+            background: var(--black);
+            color: white;
+            box-shadow: 10px 10px 0 var(--red);
+            transform: translate(-5px, -5px);
+        }
+
+        form {
+            background: var(--bg);
+            padding: 2rem;
+            border: 2px solid var(--black);
+        }
+
+        label {
+            display: block;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--black);
+            background: white;
+            font-family: 'League Spartan', sans-serif;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            background: var(--yellow);
+        }
+
+        button {
+            background: var(--blue);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background: var(--red);
+        }
+
+        footer {
+            grid-column: 1 / -1;
+            background: var(--black);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <header class="header">
+            <div class="circle"></div>
+            <div class="square"></div>
+            <h1>Sydney<br>Tabletop</h1>
+            <div class="tagline">Form Follows Function.<br>Games Follow Fun.</div>
+        </header>
+
+        <aside class="sidebar">
+            <div>
+                <h3>EST. 2018</h3>
+                <p>Constructing games in Sydney.</p>
+            </div>
+
+            <div style="margin-top: 2rem;">
+                <div class="stat-block">
+                    <span class="stat-number">550+</span>
+                    <span class="stat-label">Units</span>
+                </div>
+                <div class="stat-block" style="background: var(--blue);">
+                    <span class="stat-number">60+</span>
+                    <span class="stat-label">Tests</span>
+                </div>
+                <div class="stat-block" style="background: var(--red);">
+                    <span class="stat-number">10+</span>
+                    <span class="stat-label">Printed</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <section>
+                <h2>The Structure</h2>
+                <div class="grid-layout">
+                    <div class="phase-item">
+                        <h4>01. IDEA</h4>
+                        <p>The raw material. A concept is formed from chaos.</p>
+                    </div>
+                    <div class="phase-item">
+                        <h4>02. TEST</h4>
+                        <p>The stress test. Structure is applied. Flaws are removed.</p>
+                    </div>
+                    <div class="phase-item">
+                        <h4>03. FINAL</h4>
+                        <p>The product. Ready for mass production and distribution.</p>
+                    </div>
+                    <div class="phase-item" style="background: var(--black); color: white;">
+                        <h4 style="background: white; color: black;">JOIN</h4>
+                        <p>Become part of the assembly.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Connect</h2>
+                <div class="grid-layout">
+                    <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" target="_blank"
+                        class="btn-bauhaus">Meetup Group</a>
+                    <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" target="_blank"
+                        class="btn-bauhaus">Facebook</a>
+                </div>
+            </section>
+
+            <section>
+                <h2>Input</h2>
+                <form>
+                    <label>Identifier</label>
+                    <input type="text">
+                    <label>Data</label>
+                    <textarea rows="4"></textarea>
+                    <button type="submit">Submit</button>
+                </form>
+            </section>
+
+        </main>
+
+        <footer>
+            Sydney Tabletop Association 2025
+        </footer>
+
+    </div>
+</body>
+
+</html>

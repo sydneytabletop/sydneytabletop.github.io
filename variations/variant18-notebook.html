@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Design Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Nanum+Pen+Script&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --paper: #fffef0;
+            --line-color: #a4c2e6;
+            --margin-line: #ffab91;
+            --ink: #2c3e50;
+            --pencil-gray: #666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Indie Flower', cursive;
+            background-color: var(--paper);
+            background-image:
+                linear-gradient(90deg, transparent 79px, var(--margin-line) 79px, var(--margin-line) 81px, transparent 81px),
+                linear-gradient(var(--line-color) 1px, transparent 1px);
+            background-size: 100% 1.5rem;
+            color: var(--ink);
+            line-height: 1.5rem;
+            /* Matches grid size */
+            font-size: 1.2rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem 1rem 3rem 6rem;
+            /* Left padding for margin line */
+        }
+
+        @media (max-width: 768px) {
+            body {
+                background-image: linear-gradient(var(--line-color) 1px, transparent 1px);
+                /* No margin line on mobile */
+            }
+
+            .container {
+                padding: 1.5rem;
+            }
+        }
+
+        .header {
+            margin-bottom: 3rem;
+            transform: rotate(-1deg);
+        }
+
+        h1 {
+            font-family: 'Indie Flower', cursive;
+            font-size: 3rem;
+            line-height: 4.5rem;
+            /* 3 lines */
+            color: var(--ink);
+            text-decoration: underline;
+            text-decoration-color: var(--ink);
+            text-decoration-style: wavy;
+        }
+
+        .date-stamp {
+            font-family: 'Courier New', monospace;
+            color: var(--pencil-gray);
+            font-size: 0.9rem;
+            border: 1px dashed var(--pencil-gray);
+            padding: 0.2rem 0.5rem;
+            display: inline-block;
+            transform: rotate(2deg);
+            background: rgba(255, 255, 255, 0.5);
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            line-height: 3rem;
+            margin-top: 1.5rem;
+            color: #d35400;
+            /* Red ink for headers */
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-box {
+            background: rgba(255, 255, 0, 0.2);
+            padding: 0.5rem;
+            border-radius: 5px;
+            display: inline-block;
+            transform: skew(-10deg);
+        }
+
+        .doodle-box {
+            border: 2px solid var(--ink);
+            border-radius: 2px 255px 5px 25px / 255px 5px 225px 3px;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .stats-list {
+            list-style: none;
+        }
+
+        .stats-list li {
+            font-size: 1.5rem;
+            line-height: 3rem;
+        }
+
+        .stats-list li::before {
+            content: '★';
+            color: var(--margin-line);
+            margin-right: 0.5rem;
+        }
+
+        .sticky-note {
+            background: #ffeb3b;
+            padding: 1rem;
+            width: 200px;
+            float: right;
+            margin: 0 0 1rem 1rem;
+            box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.1);
+            transform: rotate(3deg);
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 10px 10px 40px 10px;
+            box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+            transform: rotate(-3deg);
+            width: 80%;
+            margin: 2rem auto;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .polaroid-caption {
+            font-family: 'Nanum Pen Script', cursive;
+            font-size: 1.5rem;
+            color: #555;
+            margin-top: 10px;
+        }
+
+        .links-grid {
+            margin-top: 2rem;
+        }
+
+        a.scribble-link {
+            display: block;
+            color: blue;
+            text-decoration: underline;
+            font-size: 1.4rem;
+            line-height: 3rem;
+        }
+
+        a.scribble-link:hover {
+            color: red;
+            text-decoration-style: double;
+        }
+
+        form {
+            margin-top: 2rem;
+        }
+
+        input,
+        textarea {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid var(--pencil-gray);
+            width: 100%;
+            font-family: 'Indie Flower', cursive;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            padding: 0.2rem;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-bottom-color: blue;
+        }
+
+        button {
+            background: transparent;
+            border: 2px solid var(--ink);
+            border-radius: 30px;
+            padding: 0.5rem 2rem;
+            font-family: 'Indie Flower', cursive;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: var(--ink);
+            color: white;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="date-stamp">DATE: TUESDAYS</div>
+
+        <header class="header">
+            <h1>Sydney Tabletop <br> Association</h1>
+            <p>Ideas → Testing → Reality</p>
+        </header>
+
+        <section>
+            <h2>My Design Notes:</h2>
+            <p>Today I found a group of incredible game designers. We meet every Tuesday. <span
+                    class="highlight-box">It's pretty cool.</span></p>
+
+            <div class="sticky-note">
+                Reminder: Bring dice and updated prototype cards for 7pm!
+            </div>
+
+            <p>They have been running for 6+ years! That's a lot of Tuesdays.</p>
+
+            <div class="doodle-box">
+                <ul class="stats-list">
+                    <li>550+ Game Makers</li>
+                    <li>10+ Published Games</li>
+                    <li>Infinite coffee consumed</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>The Process looks like this:</h2>
+            <div class="polaroid">
+                <div
+                    style="height: 150px; background: #eee; display: flex; align-items: center; justify-content: center; color: #999;">
+                    (Imagine a photo of people playing games here)
+                </div>
+                <div class="polaroid-caption">Hard work at the playtest tables</div>
+            </div>
+
+            <p><strong>Phase 1:</strong> Scrawling ideas on paper (like this).</p>
+            <p><strong>Phase 2:</strong> People break your game. You fix it.</p>
+            <p><strong>Phase 3:</strong> You publish it and we all cheer!</p>
+        </section>
+
+        <section>
+            <h2>Links (Don't lose these):</h2>
+            <div class="links-grid">
+                <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" target="_blank" class="scribble-link">→ The
+                    Meetup Page</a>
+                <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" target="_blank"
+                    class="scribble-link">→ Facebook Group</a>
+                <a href="https://forms.gle/Ef6Fu47FtdQke9w29" target="_blank" class="scribble-link">→ Sign In Sheet</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>Send a Message:</h2>
+            <form>
+                <input type="text" placeholder="Name">
+                <input type="email" placeholder="Email">
+                <textarea rows="3" placeholder="Write something..."></textarea>
+                <button type="submit">Send it!</button>
+            </form>
+        </section>
+
+        <footer style="margin-top: 3rem; text-align: center; color: #888;">
+            (c) 2025 Sydney Tabletop Association
+        </footer>
+
+    </div>
+</body>
+
+</html>
