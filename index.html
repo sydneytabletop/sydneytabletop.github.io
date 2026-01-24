@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sydney Tabletop Association</title>
+    <title>Sydney Tabletop Association - Tabletop Tuesdays</title>
     <style>
         * {
             margin: 0;
@@ -13,52 +13,393 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: #333;
+            line-height: 1.6;
         }
 
-        .container {
-            text-align: center;
+        .header {
             background: white;
-            padding: 3rem;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 600px;
-            margin: 2rem;
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
         }
 
         h1 {
             font-size: 2.5rem;
-            margin-bottom: 1rem;
             color: #667eea;
+            margin-bottom: 0.5rem;
         }
 
-        p {
+        .tagline {
             font-size: 1.2rem;
-            color: #666;
-            line-height: 1.6;
+            color: #764ba2;
+            font-weight: 600;
         }
 
-        .coming-soon {
-            display: inline-block;
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #764ba2;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.5rem;
             margin-top: 1.5rem;
-            padding: 0.5rem 1.5rem;
-            background: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            border-radius: 25px;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .phases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .phase {
+            background: #f8f9ff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .phase h4 {
+            color: #667eea;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .link-button {
+            display: block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
             font-weight: 600;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .link-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .link-button.secondary {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 2rem auto 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .success-message, .error-message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .container {
+                padding: 1.5rem 1rem;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Sydney Tabletop Association</h1>
-        <p>Welcome to Sydney Tabletop Association</p>
-        <div class="coming-soon">Website Coming Soon</div>
+    <div class="header">
+        <div class="header-content">
+            <h1>Sydney Tabletop Association</h1>
+            <p class="tagline">Tabletop Tuesdays - Supporting Games from Idea to Release</p>
+        </div>
     </div>
+
+    <div class="container">
+        <section class="section">
+            <h2>About Us</h2>
+            <p>Since 2018, the Sydney Tabletop Association has been a thriving community dedicated to supporting tabletop game designers and playtesters. We're a proud supporter of Tabletop Game Designers Australia (TGDA), the national industry association.</p>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-number">550+</span>
+                    <span class="stat-label">Designers & Playtesters</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">6+</span>
+                    <span class="stat-label">Years Running</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">450+</span>
+                    <span class="stat-label">Meetup Members</span>
+                </div>
+            </div>
+
+            <h3>We Support Your Game Journey</h3>
+            <div class="phases">
+                <div class="phase">
+                    <h4>Early Ideas</h4>
+                    <p>Bring your nascent concepts to life with feedback from experienced designers and enthusiastic playtesters.</p>
+                </div>
+                <div class="phase">
+                    <h4>Middle Stage</h4>
+                    <p>Refine your game through dedicated playtesting sessions and constructive feedback from our community.</p>
+                </div>
+                <div class="phase">
+                    <h4>Mature Design</h4>
+                    <p>Showcase your polished games and celebrate award-winning, fully-developed titles with fellow creators.</p>
+                </div>
+            </div>
+
+            <p>We coordinate showcases and demos with partners including Fortress and various conventions, helping your game reach wider audiences.</p>
+        </section>
+
+        <section class="section">
+            <h2>Join Our Community</h2>
+            <p>Connect with us on your preferred platform and become part of Sydney's vibrant tabletop gaming community.</p>
+
+            <div class="links-grid">
+                <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" target="_blank" class="link-button">Meetup.com</a>
+                <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" target="_blank" class="link-button">Facebook Group</a>
+                <a href="https://aftergame.app/groups/tabletop-tuesdays-7229" target="_blank" class="link-button">Aftergame</a>
+                <a href="https://forms.gle/Ef6Fu47FtdQke9w29" target="_blank" class="link-button secondary">Event Check-in Form</a>
+            </div>
+
+            <h3>TGDA Resources</h3>
+            <p>We're proud supporters of Tabletop Game Designers Australia. Connect with the national community:</p>
+            <div class="links-grid">
+                <a href="https://tgda.org.au/" target="_blank" class="link-button secondary">TGDA Website</a>
+                <a href="https://tgda.org.au/find-us" target="_blank" class="link-button secondary">Find TGDA Community</a>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Showcase Your Game</h2>
+            <p>Ready to share your game with the community or showcase it at events? Submit through our forms:</p>
+
+            <div class="links-grid">
+                <a href="https://forms.gle/cRo1bBdjbUf9HmZs6" target="_blank" class="link-button">Submit to Fortress</a>
+                <a href="#" class="link-button" style="opacity: 0.6; cursor: not-allowed;" onclick="return false;">Library Submission (Coming Soon)</a>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Contact Us</h2>
+            <p>Have questions or want to get involved? Send us a message!</p>
+
+            <form id="contact-form" class="contact-form">
+                <div class="form-group">
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+
+                <button type="submit" id="submit-btn">Send Message</button>
+
+                <div class="success-message" id="success-message">
+                    Thank you for your message! We'll get back to you soon.
+                </div>
+
+                <div class="error-message" id="error-message">
+                    Oops! Something went wrong. Please try again or contact us through our social media channels.
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Sydney Tabletop Association. Supporting tabletop game designers since 2018.</p>
+    </footer>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        // Initialize EmailJS - YOU NEED TO REPLACE THESE WITH YOUR ACTUAL VALUES
+        // Sign up at https://www.emailjs.com/ and get your public key and service/template IDs
+        (function() {
+            emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your EmailJS public key
+        })();
+
+        document.getElementById('contact-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const submitBtn = document.getElementById('submit-btn');
+            const successMsg = document.getElementById('success-message');
+            const errorMsg = document.getElementById('error-message');
+
+            // Hide previous messages
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+
+            // Send email using EmailJS
+            emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', this)
+                .then(function() {
+                    successMsg.style.display = 'block';
+                    document.getElementById('contact-form').reset();
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Send Message';
+                }, function(error) {
+                    errorMsg.style.display = 'block';
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Send Message';
+                    console.error('EmailJS error:', error);
+                });
+        });
+    </script>
 </body>
 </html>
