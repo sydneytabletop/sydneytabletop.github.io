@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Playful Vibrant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #FFF4E0;
+            color: #2d2d2d;
+            line-height: 1.7;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #FF7676 0%, #FF3D3D 100%);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: padding 0.3s ease;
+        }
+
+        .header.scrolled .header-content {
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            height: 200px;
+            width: auto;
+            transition: height 0.3s ease;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+
+        .header.scrolled .logo {
+            height: 80px;
+        }
+
+        .header-text h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #FFF4E0;
+            font-weight: 600;
+        }
+
+        .blob-container {
+            position: relative;
+            background: linear-gradient(180deg, #FFD93D 0%, #FFC93D 100%);
+            padding: 5rem 2rem;
+            overflow: hidden;
+        }
+
+        .blob-container:before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 118, 118, 0.3);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            animation: blob 8s infinite;
+        }
+
+        @keyframes blob {
+            0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+            50% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: 30px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            transform: rotate(-1deg);
+            transition: transform 0.3s;
+        }
+
+        .stat-box:nth-child(2) {
+            transform: rotate(1deg);
+        }
+
+        .stat-box:nth-child(3) {
+            transform: rotate(-1deg);
+        }
+
+        .stat-box:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .stat-number {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            display: block;
+            color: #FF3D3D;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .section {
+            margin-bottom: 5rem;
+        }
+
+        h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: #FF3D3D;
+            text-align: center;
+        }
+
+        .phases {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .phase {
+            background: linear-gradient(135deg, #6BCB77 0%, #4CAF50 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 25px;
+            box-shadow: 0 8px 20px rgba(75, 175, 80, 0.3);
+        }
+
+        .phase h4 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .link-button {
+            display: block;
+            background: #FF3D3D;
+            color: white;
+            padding: 1.5rem 2rem;
+            text-decoration: none;
+            font-weight: 700;
+            text-align: center;
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            box-shadow: 0 6px 16px rgba(255, 61, 61, 0.3);
+        }
+
+        .link-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(255, 61, 61, 0.4);
+        }
+
+        .link-button.secondary {
+            background: #FFD93D;
+            color: #2d2d2d;
+            box-shadow: 0 6px 16px rgba(255, 217, 61, 0.3);
+        }
+
+        .link-button.secondary:hover {
+            box-shadow: 0 10px 24px rgba(255, 217, 61, 0.4);
+        }
+
+        .fun-section {
+            background: linear-gradient(135deg, #A8DADC 0%, #89C2D9 100%);
+            padding: 5rem 2rem;
+            border-radius: 50px;
+            margin: 4rem 0;
+        }
+
+        footer {
+            background: #2d2d2d;
+            color: #FFD93D;
+            text-align: center;
+            padding: 4rem 2rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            .stats, .phases, .links-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="header">
+        <div class="header-content">
+            <img src="../images/logo-sydney-tabletop-association.png" alt="Sydney Tabletop Association Logo" class="logo">
+            <div class="header-text">
+                <h1>Sydney Tabletop</h1>
+                <p class="tagline">Let's Play & Create Together!</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="blob-container">
+        <div class="container">
+            <h2 style="color: #2d2d2d; font-size: 3.5rem;">Tabletop Tuesdays</h2>
+            <p style="text-align: center; font-size: 1.3rem; color: #666; max-width: 800px; margin: 0 auto;">Your game dreams come to life here! Join Sydney's friendliest community of tabletop creators since 2018.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="stats">
+            <div class="stat-box">
+                <span class="stat-number">550+</span>
+                <span class="stat-label">Happy Creators</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">6+</span>
+                <span class="stat-label">Amazing Years</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">450+</span>
+                <span class="stat-label">Community Members</span>
+            </div>
+        </div>
+
+        <section class="section">
+            <h2>Your Game Adventure</h2>
+            <div class="phases">
+                <div class="phase">
+                    <h4>🌱 Start</h4>
+                    <p>Got an idea? We'll help you turn it into something amazing with friendly feedback!</p>
+                </div>
+                <div class="phase">
+                    <h4>🎮 Grow</h4>
+                    <p>Playtest, refine, and polish your game with our awesome community.</p>
+                </div>
+                <div class="phase">
+                    <h4>🏆 Shine</h4>
+                    <p>Show off your masterpiece and celebrate your success with fellow creators!</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="fun-section">
+            <h2 style="color: white;">Come Hang Out!</h2>
+            <div class="links-grid">
+                <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" target="_blank" class="link-button">Join Meetup</a>
+                <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" target="_blank" class="link-button">Facebook Fun</a>
+                <a href="https://aftergame.app/groups/tabletop-tuesdays-7229" target="_blank" class="link-button">Aftergame App</a>
+                <a href="https://forms.gle/Ef6Fu47FtdQke9w29" target="_blank" class="link-button secondary">Check In</a>
+            </div>
+        </div>
+
+        <section class="section">
+            <h2>Share Your Game</h2>
+            <div class="links-grid" style="max-width: 800px; margin: 0 auto;">
+                <a href="https://forms.gle/cRo1bBdjbUf9HmZs6" target="_blank" class="link-button">Submit to Fortress</a>
+                <a href="https://tgda.org.au/" target="_blank" class="link-button secondary">Visit TGDA</a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        Made with ❤️ by Sydney Tabletop Association · Est. 2018
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

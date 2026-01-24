@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Classic Elegant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: #fdfbf7;
+            color: #2c2c2c;
+            line-height: 1.8;
+        }
+
+        .header {
+            background: linear-gradient(to bottom, #2c5f2d 0%, #1e4620 100%);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            align-items: center;
+            gap: 3rem;
+            transition: padding 0.3s ease;
+        }
+
+        .header.scrolled .header-content {
+            padding: 1.2rem 2rem;
+        }
+
+        .logo {
+            height: 200px;
+            width: auto;
+            transition: height 0.3s ease;
+            filter: brightness(0) invert(1);
+        }
+
+        .header.scrolled .logo {
+            height: 80px;
+        }
+
+        .header-text {
+            color: white;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #f4e4c1;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: #d4af37;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #d4af37 0%, #c9a030 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            color: #2c2c2c;
+        }
+
+        .hero-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 4rem 0;
+            padding: 3rem;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-top: 4px solid #2c5f2d;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 0 2rem;
+            border-right: 2px solid #e8e3d8;
+        }
+
+        .stat-box:last-child {
+            border-right: none;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            display: block;
+            color: #2c5f2d;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-top: 0.5rem;
+        }
+
+        .section {
+            margin-bottom: 5rem;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #2c5f2d;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        h2:after {
+            content: '◆';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #d4af37;
+            font-size: 1.2rem;
+        }
+
+        .phases {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+
+        .phase {
+            background: white;
+            padding: 3rem 2rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            text-align: center;
+            border-bottom: 3px solid #d4af37;
+        }
+
+        .phase h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            color: #2c5f2d;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .link-button {
+            display: block;
+            background: #2c5f2d;
+            color: #f4e4c1;
+            padding: 1.3rem 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.9rem;
+        }
+
+        .link-button:hover {
+            background: #1e4620;
+            box-shadow: 0 4px 12px rgba(44,95,45,0.3);
+        }
+
+        .link-button.secondary {
+            background: white;
+            color: #2c5f2d;
+            border: 2px solid #2c5f2d;
+        }
+
+        .link-button.secondary:hover {
+            background: #f4e4c1;
+        }
+
+        footer {
+            background: #2c2c2c;
+            color: #d4af37;
+            text-align: center;
+            padding: 3rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            .stat-box {
+                border-right: none;
+                border-bottom: 2px solid #e8e3d8;
+                padding-bottom: 2rem;
+            }
+            .stat-box:last-child {
+                border-bottom: none;
+            }
+            .phases, .links-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="header">
+        <div class="header-content">
+            <img src="../images/logo-sydney-tabletop-association.png" alt="Sydney Tabletop Association Logo" class="logo">
+            <div class="header-text">
+                <h1>Sydney Tabletop Association</h1>
+                <p class="tagline">Tabletop Tuesdays</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-banner">
+        <h2>Supporting Games from Idea to Release</h2>
+        <p style="font-size: 1.1rem; max-width: 700px; margin: 1rem auto;">Since 2018, we have cultivated Sydney's premier community for tabletop game designers and playtesters.</p>
+    </div>
+
+    <div class="container">
+        <div class="stats">
+            <div class="stat-box">
+                <span class="stat-number">550+</span>
+                <span class="stat-label">Designers & Playtesters</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">6+</span>
+                <span class="stat-label">Years Established</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">450+</span>
+                <span class="stat-label">Meetup Members</span>
+            </div>
+        </div>
+
+        <section class="section">
+            <h2>The Game Journey</h2>
+            <div class="phases">
+                <div class="phase">
+                    <h4>Early Ideas</h4>
+                    <p>Bring your nascent concepts to life with feedback from experienced designers and enthusiastic playtesters.</p>
+                </div>
+                <div class="phase">
+                    <h4>Middle Stage</h4>
+                    <p>Refine your game through dedicated playtesting sessions and constructive feedback from our community.</p>
+                </div>
+                <div class="phase">
+                    <h4>Mature Design</h4>
+                    <p>Showcase your polished games and celebrate award-winning, fully-developed titles with fellow creators.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Join Our Community</h2>
+            <div class="links-grid">
+                <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" target="_blank" class="link-button">Meetup.com</a>
+                <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" target="_blank" class="link-button">Facebook Group</a>
+                <a href="https://aftergame.app/groups/tabletop-tuesdays-7229" target="_blank" class="link-button">Aftergame</a>
+                <a href="https://forms.gle/Ef6Fu47FtdQke9w29" target="_blank" class="link-button">Event Check-in</a>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>TGDA Partnership</h2>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.05rem;">Proud supporters of Tabletop Game Designers Australia, the national industry association.</p>
+            <div class="links-grid">
+                <a href="https://tgda.org.au/" target="_blank" class="link-button secondary">TGDA Website</a>
+                <a href="https://tgda.org.au/find-us" target="_blank" class="link-button secondary">Find Community</a>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Showcase Your Game</h2>
+            <div class="links-grid">
+                <a href="https://forms.gle/cRo1bBdjbUf9HmZs6" target="_blank" class="link-button">Submit to Fortress</a>
+                <a href="#" class="link-button secondary" style="opacity: 0.5; pointer-events: none;">Library Submission (Coming Soon)</a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        &copy; 2025 Sydney Tabletop Association · Supporting tabletop game designers since 2018
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

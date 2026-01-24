@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Warm Organic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #FFF8F0;
+            color: #3e2723;
+            line-height: 1.8;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #D4A574 0%, #B8935E 100%);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: padding 0.3s ease;
+        }
+
+        .header.scrolled .header-content {
+            padding: 1.2rem 2rem;
+        }
+
+        .logo {
+            height: 200px;
+            width: auto;
+            transition: height 0.3s ease;
+            filter: drop-shadow(0 4px 12px rgba(62, 39, 35, 0.2));
+        }
+
+        .header.scrolled .logo {
+            height: 80px;
+        }
+
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #3e2723;
+            margin-top: 1.5rem;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #5d4037;
+            font-weight: 600;
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        .wave-divider {
+            height: 80px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,0 600,50 T1200,50 L1200,120 L0,120 Z" fill="%23FFF8F0"/></svg>') no-repeat center bottom;
+            background-size: cover;
+            margin-top: -1px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 5rem;
+        }
+
+        .intro h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.5rem;
+            color: #D4A574;
+            margin-bottom: 1.5rem;
+        }
+
+        .intro p {
+            font-size: 1.2rem;
+            color: #5d4037;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 5rem 0;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 40px;
+            box-shadow: 0 8px 32px rgba(212, 165, 116, 0.15);
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 0 3rem;
+        }
+
+        .stat-number {
+            font-family: 'Merriweather', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            display: block;
+            color: #D4A574;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #8d6e63;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        .section {
+            margin-bottom: 6rem;
+        }
+
+        h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            color: #5d4037;
+            text-align: center;
+        }
+
+        .phases {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+
+        .phase {
+            background: white;
+            padding: 3rem 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 6px 24px rgba(212, 165, 116, 0.12);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .phase:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 36px rgba(212, 165, 116, 0.2);
+        }
+
+        .phase h4 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #D4A574;
+        }
+
+        .phase p {
+            color: #5d4037;
+            line-height: 1.9;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .link-button {
+            display: block;
+            background: #D4A574;
+            color: white;
+            padding: 1.5rem 2.5rem;
+            text-decoration: none;
+            font-weight: 700;
+            text-align: center;
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 16px rgba(212, 165, 116, 0.3);
+        }
+
+        .link-button:hover {
+            background: #B8935E;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(212, 165, 116, 0.4);
+        }
+
+        .link-button.secondary {
+            background: white;
+            color: #D4A574;
+            border: 3px solid #D4A574;
+        }
+
+        .link-button.secondary:hover {
+            background: #FFF8F0;
+        }
+
+        .warm-banner {
+            background: linear-gradient(135deg, #FFCCBC 0%, #FFAB91 100%);
+            padding: 5rem 2rem;
+            border-radius: 40px;
+            margin: 5rem 0;
+            text-align: center;
+        }
+
+        .warm-banner h2 {
+            color: #3e2723;
+            margin-bottom: 2rem;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #5d4037 0%, #3e2723 100%);
+            color: #D4A574;
+            text-align: center;
+            padding: 4rem 2rem;
+            border-radius: 40px 40px 0 0;
+        }
+
+        footer p {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .stats {
+                flex-direction: column;
+                gap: 3rem;
+            }
+            .stat-box {
+                padding: 0;
+            }
+            .phases, .links-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="header">
+        <div class="header-content">
+            <img src="../images/logo-sydney-tabletop-association.png" alt="Sydney Tabletop Association Logo" class="logo">
+            <h1>Sydney Tabletop Association</h1>
+            <p class="tagline">Nurturing game creators since 2018</p>
+        </div>
+    </div>
+
+    <div class="wave-divider"></div>
+
+    <div class="container">
+        <div class="intro">
+            <h2>Welcome to Tabletop Tuesdays</h2>
+            <p>A warm, supportive community where game designers and playtesters come together to create, share, and celebrate tabletop games. Whether you're just starting out or ready to publish, you'll find friends and collaborators here.</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <span class="stat-number">550+</span>
+                <span class="stat-label">Designers & Playtesters</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">6+</span>
+                <span class="stat-label">Years Together</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">450+</span>
+                <span class="stat-label">Meetup Friends</span>
+            </div>
+        </div>
+
+        <section class="section">
+            <h2>Your Creative Journey</h2>
+            <div class="phases">
+                <div class="phase">
+                    <h4>Early Ideas</h4>
+                    <p>Bring your nascent concepts to life with gentle feedback from experienced designers and enthusiastic playtesters who genuinely care about your success.</p>
+                </div>
+                <div class="phase">
+                    <h4>Growing Together</h4>
+                    <p>Refine your game through dedicated playtesting sessions and thoughtful, constructive feedback from our supportive community.</p>
+                </div>
+                <div class="phase">
+                    <h4>Celebrating Success</h4>
+                    <p>Showcase your polished games and celebrate award-winning, fully-developed titles alongside fellow creators who understand your journey.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="warm-banner">
+            <h2>Join Our Community</h2>
+            <p style="font-size: 1.2rem; color: #3e2723; max-width: 700px; margin: 0 auto 3rem;">Connect with like-minded creators on your favorite platform and become part of something special.</p>
+            <div class="links-grid" style="max-width: 900px; margin: 0 auto;">
+                <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" target="_blank" class="link-button">Meetup.com</a>
+                <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" target="_blank" class="link-button">Facebook Group</a>
+                <a href="https://aftergame.app/groups/tabletop-tuesdays-7229" target="_blank" class="link-button">Aftergame</a>
+                <a href="https://forms.gle/Ef6Fu47FtdQke9w29" target="_blank" class="link-button secondary">Event Check-in</a>
+            </div>
+        </div>
+
+        <section class="section">
+            <h2>Share Your Creation</h2>
+            <p style="text-align: center; margin-bottom: 3rem; font-size: 1.15rem; color: #5d4037;">Ready to showcase your game to the world? We partner with amazing organizations to help you succeed.</p>
+            <div class="links-grid" style="max-width: 800px; margin: 0 auto;">
+                <a href="https://forms.gle/cRo1bBdjbUf9HmZs6" target="_blank" class="link-button">Submit to Fortress</a>
+                <a href="https://tgda.org.au/" target="_blank" class="link-button secondary">Visit TGDA</a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Sydney Tabletop Association</p>
+        <p style="margin-top: 0.5rem; font-weight: 400;">Supporting tabletop game designers with care since 2018</p>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

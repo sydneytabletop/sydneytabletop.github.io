@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Bold Geometric</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #FF6B35;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: #1a1a1a;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: padding 0.3s ease;
+        }
+
+        .header.scrolled .header-content {
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            height: 200px;
+            width: auto;
+            transition: height 0.3s ease;
+            filter: brightness(0) invert(1);
+        }
+
+        .header.scrolled .logo {
+            height: 80px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #FFE66D;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 1.5rem;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: #FF6B35;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .diagonal-section {
+            background: white;
+            clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+            padding: 8rem 2rem;
+            margin: -2rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+
+        .stat-box {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            transform: skewY(-2deg);
+            transition: transform 0.3s;
+        }
+
+        .stat-box:hover {
+            transform: skewY(-2deg) scale(1.05);
+        }
+
+        .stat-box-content {
+            transform: skewY(2deg);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 700;
+            display: block;
+            color: #FFE66D;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #FF6B35;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-top: 1rem;
+        }
+
+        .section {
+            padding: 4rem 2rem;
+        }
+
+        h2 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: #1a1a1a;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 6px;
+            background: #FFE66D;
+        }
+
+        .phases {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .phase {
+            background: #FFE66D;
+            padding: 3rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phase:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: #1a1a1a;
+        }
+
+        .phase h4 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .link-button {
+            display: block;
+            background: #1a1a1a;
+            color: #FFE66D;
+            padding: 1.5rem 2rem;
+            text-decoration: none;
+            font-weight: 700;
+            text-align: center;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.2s;
+            border: 4px solid #1a1a1a;
+        }
+
+        .link-button:hover {
+            background: #FFE66D;
+            color: #1a1a1a;
+        }
+
+        .link-button.secondary {
+            background: transparent;
+            color: #1a1a1a;
+        }
+
+        .link-button.secondary:hover {
+            background: #1a1a1a;
+            color: #FFE66D;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: #FFE66D;
+            text-align: center;
+            padding: 4rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .stats, .phases, .links-grid {
+                grid-template-columns: 1fr;
+            }
+            h2 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="header">
+        <div class="header-content">
+            <img src="../images/logo-sydney-tabletop-association.png" alt="Sydney Tabletop Association Logo" class="logo">
+            <h1>Sydney Tabletop</h1>
+            <p class="tagline">Tabletop Tuesdays</p>
+        </div>
+    </div>
+
+    <div class="diagonal-section">
+        <div class="container">
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-box-content">
+                        <span class="stat-number">550+</span>
+                        <span class="stat-label">Creators</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-content">
+                        <span class="stat-number">6+</span>
+                        <span class="stat-label">Years</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-content">
+                        <span class="stat-number">450+</span>
+                        <span class="stat-label">Members</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" style="background: #FF6B35;">
+        <div class="container">
+            <h2 style="color: white;">Game Journey</h2>
+            <div class="phases">
+                <div class="phase">
+                    <h4>Early</h4>
+                    <p>Transform nascent concepts into playable prototypes with expert feedback.</p>
+                </div>
+                <div class="phase">
+                    <h4>Middle</h4>
+                    <p>Refine mechanics through intensive playtesting and iteration cycles.</p>
+                </div>
+                <div class="phase">
+                    <h4>Mature</h4>
+                    <p>Showcase polished designs and celebrate publishing milestones.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="diagonal-section">
+        <div class="container">
+            <h2>Connect</h2>
+            <div class="links-grid">
+                <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" target="_blank" class="link-button">Meetup</a>
+                <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" target="_blank" class="link-button">Facebook</a>
+                <a href="https://aftergame.app/groups/tabletop-tuesdays-7229" target="_blank" class="link-button">Aftergame</a>
+                <a href="https://forms.gle/Ef6Fu47FtdQke9w29" target="_blank" class="link-button">Check-in</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" style="background: #FFE66D;">
+        <div class="container">
+            <h2>Submit Games</h2>
+            <div class="links-grid">
+                <a href="https://forms.gle/cRo1bBdjbUf9HmZs6" target="_blank" class="link-button secondary">Fortress</a>
+                <a href="https://tgda.org.au/" target="_blank" class="link-button secondary">TGDA</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 SYDNEY TABLETOP ASSOCIATION
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

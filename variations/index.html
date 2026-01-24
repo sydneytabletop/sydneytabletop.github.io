@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Variations - Sydney Tabletop Association</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            padding: 3rem 2rem;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 4rem;
+        }
+
+        .variations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .variation-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .variation-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .variation-preview {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .v1 { background: linear-gradient(135deg, #000 0%, #333 100%); }
+        .v2 { background: linear-gradient(135deg, #FF6B35 0%, #FFE66D 100%); }
+        .v3 { background: linear-gradient(135deg, #2c5f2d 0%, #d4af37 100%); }
+        .v4 { background: linear-gradient(135deg, #FF7676 0%, #FFD93D 100%); }
+        .v5 { background: linear-gradient(135deg, #0a0e27 0%, #00ff88 100%); }
+        .v6 { background: linear-gradient(135deg, #D4A574 0%, #FFCCBC 100%); }
+        .v7 { background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%); }
+
+        .variation-info {
+            padding: 2rem;
+        }
+
+        .variation-info h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+
+        .variation-info p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .view-button {
+            display: inline-block;
+            background: #1a1a1a;
+            color: white;
+            padding: 0.75rem 2rem;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .view-button:hover {
+            background: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Design Variations</h1>
+        <p class="subtitle">Sydney Tabletop Association - 7 Unique Design Concepts</p>
+
+        <div class="variations-grid">
+            <div class="variation-card">
+                <div class="variation-preview v1">1</div>
+                <div class="variation-info">
+                    <h2>Modern Minimal</h2>
+                    <p>Clean, sophisticated black and white design with Inter font. Features minimal borders, subtle shadows, and elegant typography.</p>
+                    <a href="variant1-modern-minimal.html" class="view-button">View Design</a>
+                </div>
+            </div>
+
+            <div class="variation-card">
+                <div class="variation-preview v2">2</div>
+                <div class="variation-info">
+                    <h2>Bold Geometric</h2>
+                    <p>Eye-catching orange and yellow with diagonal sections, skewed elements, and Space Grotesk font. Energetic and dynamic.</p>
+                    <a href="variant2-bold-geometric.html" class="view-button">View Design</a>
+                </div>
+            </div>
+
+            <div class="variation-card">
+                <div class="variation-preview v3">3</div>
+                <div class="variation-info">
+                    <h2>Classic Elegant</h2>
+                    <p>Forest green and gold with Playfair Display serif font. Traditional, sophisticated design with decorative elements.</p>
+                    <a href="variant3-classic-elegant.html" class="view-button">View Design</a>
+                </div>
+            </div>
+
+            <div class="variation-card">
+                <div class="variation-preview v4">4</div>
+                <div class="variation-info">
+                    <h2>Playful Vibrant</h2>
+                    <p>Bright reds and yellows with Fredoka rounded font. Fun, friendly design with rounded corners and animated blob shapes.</p>
+                    <a href="variant4-playful-vibrant.html" class="view-button">View Design</a>
+                </div>
+            </div>
+
+            <div class="variation-card">
+                <div class="variation-preview v5">5</div>
+                <div class="variation-info">
+                    <h2>Dark Gaming</h2>
+                    <p>Dark navy with neon green accents using Orbitron font. Gaming-inspired with glowing effects and futuristic elements.</p>
+                    <a href="variant5-dark-gaming.html" class="view-button">View Design</a>
+                </div>
+            </div>
+
+            <div class="variation-card">
+                <div class="variation-preview v6">6</div>
+                <div class="variation-info">
+                    <h2>Warm Organic</h2>
+                    <p>Earth tones with tan and coral using Merriweather serif. Warm, welcoming design with soft rounded shapes.</p>
+                    <a href="variant6-warm-organic.html" class="view-button">View Design</a>
+                </div>
+            </div>
+
+            <div class="variation-card">
+                <div class="variation-preview v7">7</div>
+                <div class="variation-info">
+                    <h2>Tech Futuristic</h2>
+                    <p>Blue gradient with Exo 2 font and grid background. Modern, tech-forward design with clean lines and subtle animations.</p>
+                    <a href="variant7-tech-futuristic.html" class="view-button">View Design</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
