@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Adventure Map</title>
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f4efe6;
+            color: #2d2a25;
+            line-height: 1.7;
+        }
+
+        .map-hero {
+            background: linear-gradient(120deg, rgba(244, 239, 230, 0.9), rgba(232, 221, 199, 0.9)),
+                url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 3.5rem 6vw 4rem;
+        }
+
+        .map-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .map-header img {
+            height: 90px;
+        }
+
+        .map-header nav {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .map-header nav a {
+            text-decoration: none;
+            color: #2d2a25;
+            border-bottom: 2px solid transparent;
+            font-weight: 600;
+        }
+
+        .map-header nav a:hover {
+            border-color: #2d2a25;
+        }
+
+        .map-title {
+            margin-top: 3rem;
+            max-width: 600px;
+        }
+
+        .map-title h1 {
+            font-family: 'IM Fell English', serif;
+            font-size: clamp(2.5rem, 4vw, 3.6rem);
+            margin-bottom: 1rem;
+        }
+
+        .map-title p {
+            font-size: 1.1rem;
+        }
+
+        .map-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .map-actions a {
+            text-decoration: none;
+            padding: 0.8rem 1.6rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .map-actions .primary {
+            background: #2d2a25;
+            color: #f4efe6;
+        }
+
+        .map-actions .secondary {
+            border: 2px solid #2d2a25;
+            color: #2d2a25;
+        }
+
+        .section {
+            padding: 3rem 6vw;
+        }
+
+        .section h2 {
+            font-family: 'IM Fell English', serif;
+            margin-bottom: 1.5rem;
+        }
+
+        .routes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .route {
+            background: #fff;
+            border: 1px solid #d9cbb4;
+            padding: 1.6rem;
+            border-radius: 12px;
+        }
+
+        .route h3 {
+            font-family: 'IM Fell English', serif;
+            margin-bottom: 0.6rem;
+        }
+
+        .map-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .map-gallery img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .scroll {
+            background: #2d2a25;
+            color: #f4efe6;
+            padding: 2.5rem 6vw;
+            text-align: center;
+        }
+
+        .scroll h3 {
+            font-family: 'IM Fell English', serif;
+            margin-bottom: 1rem;
+        }
+
+        .scroll-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .scroll-actions a {
+            text-decoration: none;
+            padding: 0.8rem 1.6rem;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        .scroll-actions .light {
+            background: #f4efe6;
+            color: #2d2a25;
+        }
+
+        .scroll-actions .outline {
+            border: 2px solid #f4efe6;
+            color: #f4efe6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 6vw;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <section class="map-hero">
+        <div class="map-header">
+            <img src="../images/logo-sydney-tabletop-association.png" alt="Sydney Tabletop Association Logo">
+            <nav>
+                <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" target="_blank">Tabletop Tuesdays</a>
+                <a href="https://forms.gle/cRo1bBdjbUf9HmZs6" target="_blank">Submit a Game</a>
+                <a href="https://tgda.org.au/" target="_blank">TGDA</a>
+            </nav>
+        </div>
+        <div class="map-title">
+            <h1>Chart the next great tabletop quest.</h1>
+            <p>We guide designers through the map: prototype trails, RPG story routes, and showcase destinations for non-digital games.</p>
+            <div class="map-actions">
+                <a class="primary" href="https://aftergame.app/groups/tabletop-tuesdays-7229" target="_blank">Plan a Session</a>
+                <a class="secondary" href="https://www.facebook.com/groups/sydneytabletoptuesdays/" target="_blank">Join the Guild</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Choose your route</h2>
+        <div class="routes">
+            <div class="route">
+                <h3>Prototype Pass</h3>
+                <p>Fast-turn playtests for fresh board games and card-driven adventures.</p>
+            </div>
+            <div class="route">
+                <h3>Campaign Crossing</h3>
+                <p>Multi-session RPG labs for story arcs, character creation, and encounter balance.</p>
+            </div>
+            <div class="route">
+                <h3>Publisher Port</h3>
+                <p>Pitch support, sell-sheet reviews, and showcase events with industry partners.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Map room gallery</h2>
+        <div class="map-gallery">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80" alt="Tabletop players in a cozy room">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80" alt="Designers reviewing game boards">
+            <img src="https://images.unsplash.com/photo-1509228627152-72ae9ae6848b?auto=format&fit=crop&w=800&q=80" alt="Miniatures and dice">
+            <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=800&q=80" alt="Board game cards">
+        </div>
+    </section>
+
+    <section class="scroll">
+        <h3>Gather your party and design together.</h3>
+        <p>Weekly meetups, playtest partners, and a supportive community for analog game creators.</p>
+        <div class="scroll-actions">
+            <a class="light" href="https://www.meetup.com/sydney-tabletop-tuesdays/" target="_blank">Book a Seat</a>
+            <a class="outline" href="https://tgda.org.au/find-us" target="_blank">Find a Local Community</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Sydney Tabletop Association. Navigating analog play since 2018.</p>
+    </footer>
+</body>
+</html>

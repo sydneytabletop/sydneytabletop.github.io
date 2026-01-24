@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Editorial Showcase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: #f2f0ea;
+            color: #1c1c1c;
+            line-height: 1.7;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 6vw;
+            border-bottom: 2px solid #1c1c1c;
+            background: #f2f0ea;
+        }
+
+        .top-bar img {
+            height: 70px;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-actions a {
+            text-decoration: none;
+            color: #1c1c1c;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border: 2px solid #1c1c1c;
+            border-radius: 999px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem;
+            padding: 3.5rem 6vw 4rem;
+        }
+
+        .hero h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.4rem, 4vw, 3.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-buttons a {
+            text-decoration: none;
+            padding: 0.8rem 1.6rem;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .hero-buttons .primary {
+            background: #1c1c1c;
+            color: #f2f0ea;
+        }
+
+        .hero-buttons .secondary {
+            border: 2px solid #1c1c1c;
+            color: #1c1c1c;
+        }
+
+        .hero-image {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            padding: 0 6vw 4rem;
+        }
+
+        .story-card {
+            background: #fff;
+            border: 2px solid #1c1c1c;
+            padding: 1.8rem;
+        }
+
+        .story-card h3 {
+            font-family: 'Fraunces', serif;
+            margin-bottom: 0.8rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            padding: 0 6vw 3rem;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .cta {
+            background: #1c1c1c;
+            color: #f2f0ea;
+            padding: 3rem 6vw;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-family: 'Fraunces', serif;
+            margin-bottom: 1rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-buttons a {
+            text-decoration: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 999px;
+            font-weight: 700;
+        }
+
+        .cta-buttons .light {
+            background: #f2f0ea;
+            color: #1c1c1c;
+        }
+
+        .cta-buttons .outline {
+            border: 2px solid #f2f0ea;
+            color: #f2f0ea;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem 6vw 3rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <img src="../images/logo-sydney-tabletop-association.png" alt="Sydney Tabletop Association Logo">
+        <div class="nav-actions">
+            <a href="https://tgda.org.au/" target="_blank">TGDA</a>
+            <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" target="_blank">Meetup</a>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div>
+            <h1>Design stories told across the table.</h1>
+            <p>Sydney Tabletop Association curates playtests for board games, tabletop RPGs, and non-digital experiences. We help creators capture the magic between players, components, and narrative arcs.</p>
+            <div class="hero-buttons">
+                <a class="primary" href="https://aftergame.app/groups/tabletop-tuesdays-7229" target="_blank">RSVP for Next Session</a>
+                <a class="secondary" href="https://forms.gle/cRo1bBdjbUf9HmZs6" target="_blank">Submit Your Prototype</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80" alt="Players focused on a tabletop game">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80" alt="Design team collaborating">
+        </div>
+    </section>
+
+    <section class="story-grid">
+        <div class="story-card">
+            <h3>Editorial Playtests</h3>
+            <p>Structured feedback rounds for rulebooks, card layouts, and component balance with seasoned facilitators.</p>
+        </div>
+        <div class="story-card">
+            <h3>Role-Play Labs</h3>
+            <p>Campaign-driven sessions to test quests, story beats, and custom worlds for tabletop RPG designers.</p>
+        </div>
+        <div class="story-card">
+            <h3>Publisher Ready</h3>
+            <p>Pitch prep, sell-sheet reviews, and portfolio showcases with designers across Australia.</p>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=800&q=80" alt="Board game cards laid out">
+        <img src="https://images.unsplash.com/photo-1509228627152-72ae9ae6848b?auto=format&fit=crop&w=800&q=80" alt="Tabletop miniatures">
+        <img src="https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=800&q=80" alt="Dice and notebooks for role playing">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80" alt="Players sharing a board game night">
+    </section>
+
+    <section class="cta">
+        <h2>Bring your next tabletop release to life.</h2>
+        <p>Join the community that champions analog play and imaginative storytelling.</p>
+        <div class="cta-buttons" style="margin-top: 1.5rem;">
+            <a class="light" href="https://www.facebook.com/groups/sydneytabletoptuesdays/" target="_blank">Join the Facebook Group</a>
+            <a class="outline" href="https://tgda.org.au/find-us" target="_blank">Find Designers Nearby</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Sydney Tabletop Association. Building analog futures together.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Studio Workbench</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: #f6f7fb;
+            color: #1d2233;
+            line-height: 1.7;
+        }
+
+        .banner {
+            background: #1d2233;
+            color: #f6f7fb;
+            padding: 2.5rem 6vw;
+        }
+
+        .banner-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .banner-top img {
+            height: 80px;
+        }
+
+        .banner-top nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .banner-top nav a {
+            text-decoration: none;
+            color: #f6f7fb;
+            font-weight: 600;
+        }
+
+        .banner-content {
+            margin-top: 3rem;
+            max-width: 700px;
+        }
+
+        .banner-content h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: clamp(2.4rem, 4vw, 3.4rem);
+            margin-bottom: 1rem;
+        }
+
+        .banner-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .banner-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .banner-actions a {
+            text-decoration: none;
+            padding: 0.8rem 1.6rem;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .banner-actions .primary {
+            background: #f6f7fb;
+            color: #1d2233;
+        }
+
+        .banner-actions .secondary {
+            border: 2px solid #f6f7fb;
+            color: #f6f7fb;
+        }
+
+        .content {
+            padding: 3rem 6vw;
+        }
+
+        .workbench {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .workbench-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 1.8rem;
+            box-shadow: 0 12px 24px rgba(29, 34, 51, 0.08);
+        }
+
+        .workbench-card h3 {
+            font-family: 'Source Serif 4', serif;
+            margin-bottom: 0.6rem;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .media-grid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .sidebar {
+            background: #e9edf7;
+            padding: 2rem;
+            border-radius: 16px;
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .sidebar h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar a {
+            display: inline-block;
+            margin-top: 0.8rem;
+            text-decoration: none;
+            font-weight: 700;
+            color: #1d2233;
+        }
+
+        .cta {
+            text-align: center;
+            padding: 2.5rem 6vw 4rem;
+        }
+
+        .cta h2 {
+            font-family: 'Source Serif 4', serif;
+            margin-bottom: 1rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-buttons a {
+            text-decoration: none;
+            padding: 0.8rem 1.6rem;
+            border-radius: 999px;
+            font-weight: 700;
+            border: 2px solid #1d2233;
+            color: #1d2233;
+            background: #fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem 6vw 2rem;
+            color: #5a6277;
+        }
+
+        @media (max-width: 900px) {
+            .media-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="banner">
+        <div class="banner-top">
+            <img src="../images/logo-sydney-tabletop-association.png" alt="Sydney Tabletop Association Logo">
+            <nav>
+                <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" target="_blank">Meetup</a>
+                <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" target="_blank">Community</a>
+                <a href="https://tgda.org.au/" target="_blank">TGDA</a>
+            </nav>
+        </div>
+        <div class="banner-content">
+            <h1>Welcome to the tabletop design workbench.</h1>
+            <p>We host playtest nights, design clinics, and showcase experiences for board games, card games, and tabletop RPGs.</p>
+            <div class="banner-actions">
+                <a class="primary" href="https://aftergame.app/groups/tabletop-tuesdays-7229" target="_blank">Save Your Seat</a>
+                <a class="secondary" href="https://forms.gle/cRo1bBdjbUf9HmZs6" target="_blank">Submit a Prototype</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="workbench">
+            <div class="workbench-card">
+                <h3>Playtest Clinics</h3>
+                <p>Structured feedback rounds for rule clarity, component usability, and player flow across tabletop experiences.</p>
+            </div>
+            <div class="workbench-card">
+                <h3>RPG Storycraft</h3>
+                <p>Collaborative tables to workshop campaign arcs, encounter pacing, and world-building details.</p>
+            </div>
+            <div class="workbench-card">
+                <h3>Showcase Pipeline</h3>
+                <p>We coordinate demos at Fortress, libraries, and conventions to spotlight Sydney-made games.</p>
+            </div>
+        </div>
+
+        <div class="media-grid">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80" alt="Group enjoying a tabletop game">
+            <img src="https://images.unsplash.com/photo-1509228627152-72ae9ae6848b?auto=format&fit=crop&w=900&q=80" alt="Miniatures and dice">
+            <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=900&q=80" alt="Board game components">
+        </div>
+
+        <div class="sidebar">
+            <div>
+                <h4>Weekly tables</h4>
+                <p>Rotating playtest pods for early ideas, mid-stage prototypes, and polished demos.</p>
+                <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" target="_blank">Browse the schedule →</a>
+            </div>
+            <div>
+                <h4>Designer resources</h4>
+                <p>Tools, templates, and a national network through Tabletop Game Designers Australia.</p>
+                <a href="https://tgda.org.au/" target="_blank">Explore TGDA →</a>
+            </div>
+            <div>
+                <h4>Community hub</h4>
+                <p>Stay connected between meetups with our social channels and Aftergame group.</p>
+                <a href="https://aftergame.app/groups/tabletop-tuesdays-7229" target="_blank">Join Aftergame →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Build the next standout tabletop experience.</h2>
+        <p>Submit your game, host a playtest, or collaborate with designers across Sydney.</p>
+        <div class="cta-buttons" style="margin-top: 1.5rem;">
+            <a href="https://forms.gle/cRo1bBdjbUf9HmZs6" target="_blank">Submit a Game</a>
+            <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" target="_blank">Join the Facebook Group</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Sydney Tabletop Association. Designed for analog creators.</p>
+    </footer>
+</body>
+</html>
