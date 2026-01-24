@@ -22,6 +22,14 @@
             background: white;
             padding: 2rem 0;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            padding: 0.5rem 0;
         }
 
         .header-content {
@@ -29,13 +37,20 @@
             margin: 0 auto;
             padding: 0 2rem;
             text-align: center;
+            transition: all 0.3s ease;
         }
 
         .logo {
-            max-width: 300px;
-            height: auto;
+            height: 200px;
+            width: auto;
             margin: 0 auto 1rem;
             display: block;
+            transition: height 0.3s ease;
+        }
+
+        .header.scrolled .logo {
+            height: 80px;
+            margin-bottom: 0.5rem;
         }
 
         h1 {
@@ -240,7 +255,11 @@
 
         @media (max-width: 768px) {
             .logo {
-                max-width: 200px;
+                height: 150px;
+            }
+
+            .header.scrolled .logo {
+                height: 60px;
             }
 
             h1 {
@@ -278,15 +297,15 @@
             <div class="stats">
                 <div class="stat-box">
                     <span class="stat-number">550+</span>
-                    <span class="stat-label">Designers & Playtesters</span>
+                    <span class="stat-label">Designers</span>
                 </div>
                 <div class="stat-box">
-                    <span class="stat-number">6+</span>
-                    <span class="stat-label">Years Running</span>
+                    <span class="stat-number">60+</span>
+                    <span class="stat-label">Games Playtested</span>
                 </div>
                 <div class="stat-box">
-                    <span class="stat-number">450+</span>
-                    <span class="stat-label">Meetup Members</span>
+                    <span class="stat-number">10+</span>
+                    <span class="stat-label">Games Published</span>
                 </div>
             </div>
 
@@ -410,6 +429,16 @@
                     submitBtn.textContent = 'Send Message';
                     console.error('EmailJS error:', error);
                 });
+        });
+
+        // Dynamic logo shrink on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
         });
     </script>
 </body>
