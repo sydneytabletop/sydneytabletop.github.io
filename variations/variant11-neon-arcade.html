@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Neon Arcade</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: radial-gradient(circle at top, #1a0f2e, #050409 70%);
+            color: #f5f5f5;
+            line-height: 1.7;
+        }
+
+        .hero {
+            padding: 3rem 6vw;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            color: #56f0ff;
+        }
+
+        .hero p {
+            margin-bottom: 1.5rem;
+        }
+
+        .neon-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .neon-buttons a {
+            text-decoration: none;
+            padding: 0.8rem 1.6rem;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 0 15px rgba(86, 240, 255, 0.5);
+        }
+
+        .neon-buttons .primary {
+            background: #56f0ff;
+            color: #050409;
+        }
+
+        .neon-buttons .secondary {
+            border: 1px solid #ff4bd6;
+            color: #ff4bd6;
+        }
+
+        .logo {
+            height: 90px;
+        }
+
+        .hero-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .hero-images img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid #2b2b4f;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            padding: 0 6vw 3rem;
+        }
+
+        .card {
+            background: rgba(16, 12, 32, 0.8);
+            border: 1px solid rgba(86, 240, 255, 0.2);
+            padding: 1.6rem;
+            border-radius: 16px;
+            box-shadow: 0 0 20px rgba(86, 240, 255, 0.15);
+        }
+
+        .card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: #ff4bd6;
+        }
+
+        .strip {
+            background: linear-gradient(90deg, rgba(86, 240, 255, 0.2), rgba(255, 75, 214, 0.2));
+            padding: 2.5rem 6vw;
+        }
+
+        .strip-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .strip-content img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .footer-cta {
+            text-align: center;
+            padding: 3rem 6vw;
+        }
+
+        .footer-cta h2 {
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 1rem;
+        }
+
+        .footer-cta .neon-buttons {
+            justify-content: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem 6vw 2rem;
+            font-size: 0.85rem;
+            color: #b3b3d1;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div>
+            <img src="../images/logo-sydney-tabletop-association.png" alt="Sydney Tabletop Association Logo" class="logo">
+            <h1>Neon Tabletop Nexus</h1>
+            <p>Lights on, dice out. We craft bold analog experiences from designer playtests to immersive tabletop RPG showcases.</p>
+            <div class="neon-buttons">
+                <a class="primary" href="https://www.meetup.com/sydney-tabletop-tuesdays/" target="_blank">Reserve a Seat</a>
+                <a class="secondary" href="https://forms.gle/cRo1bBdjbUf9HmZs6" target="_blank">Submit a Prototype</a>
+            </div>
+        </div>
+        <div class="hero-images">
+            <img src="https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=800&q=80" alt="RPG dice glowing">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80" alt="Players gathered around a table">
+            <img src="https://images.unsplash.com/photo-1509228627152-72ae9ae6848b?auto=format&fit=crop&w=800&q=80" alt="Miniatures and tokens">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80" alt="Designers collaborating">
+        </div>
+    </section>
+
+    <section class="cards">
+        <div class="card">
+            <h3>Prototype Overdrive</h3>
+            <p>High-energy feedback loops, rapid iterations, and balance testing for competitive board game concepts.</p>
+        </div>
+        <div class="card">
+            <h3>Story Arc Studios</h3>
+            <p>Collaborative sessions for world-building, scenario design, and player immersion in tabletop RPGs.</p>
+        </div>
+        <div class="card">
+            <h3>Showcase Circuit</h3>
+            <p>Pitch your polished games to our showcase partners, demo nights, and convention teams.</p>
+        </div>
+    </section>
+
+    <section class="strip">
+        <div class="strip-content">
+            <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=800&q=80" alt="Board game cards">
+            <img src="https://images.unsplash.com/photo-1521714161819-15534968fc5f?auto=format&fit=crop&w=800&q=80" alt="Colorful game pieces">
+            <img src="https://images.unsplash.com/photo-1535909339361-9b7b8dbb9b96?auto=format&fit=crop&w=800&q=80" alt="Map and tokens for tabletop campaign">
+        </div>
+    </section>
+
+    <section class="footer-cta">
+        <h2>Plug into Sydney's analog creators.</h2>
+        <p>Connect with designers, storytellers, and playtesters committed to non-digital play.</p>
+        <div class="neon-buttons" style="margin-top: 1.5rem;">
+            <a class="primary" href="https://aftergame.app/groups/tabletop-tuesdays-7229" target="_blank">Find Us on Aftergame</a>
+            <a class="secondary" href="https://tgda.org.au/" target="_blank">Explore TGDA</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Sydney Tabletop Association. Analog creativity in full color.</p>
+    </footer>
+</body>
+</html>
