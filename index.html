@@ -31,6 +31,13 @@
             text-align: center;
         }
 
+        .logo {
+            max-width: 300px;
+            height: auto;
+            margin: 0 auto 1rem;
+            display: block;
+        }
+
         h1 {
             font-size: 2.5rem;
             color: #667eea;
@@ -232,6 +239,10 @@
         }
 
         @media (max-width: 768px) {
+            .logo {
+                max-width: 200px;
+            }
+
             h1 {
                 font-size: 2rem;
             }
@@ -253,6 +264,7 @@
 <body>
     <div class="header">
         <div class="header-content">
+            <img src="images/logo-sydney-tabletop-association.png" alt="Sydney Tabletop Association Logo" class="logo">
             <h1>Sydney Tabletop Association</h1>
             <p class="tagline">Tabletop Tuesdays - Supporting Games from Idea to Release</p>
         </div>
