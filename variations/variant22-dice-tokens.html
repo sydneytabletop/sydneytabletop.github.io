@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Game Resources</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Roboto+Slab:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Archivo', sans-serif;
+            background: #2c2f38;
+            color: #e8e9ed;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Header with token aesthetic */
+        header {
+            background: linear-gradient(135deg, #3c6e48 0%, #2d5236 100%);
+            padding: 3rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-family: 'Archivo', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        .tagline {
+            font-size: 1.4rem;
+            color: #d4e8dc;
+            margin-bottom: 2rem;
+            font-family: 'Roboto Slab', serif;
+            font-weight: 300;
+        }
+
+        /* Dice-style navigation tokens */
+        .token-nav {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .token-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .token-link:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .token-icon {
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3c6e48;
+            font-weight: 700;
+        }
+
+        /* Main content area */
+        main {
+            padding: 3rem 2rem;
+        }
+
+        /* Resource grid - like tokens arranged on table */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .resource-token {
+            background: linear-gradient(145deg, #3a3d46, #2c2f38);
+            border: 3px solid #4a4d56;
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .resource-token::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .resource-token:hover {
+            transform: translateY(-8px);
+            border-color: #3c6e48;
+            box-shadow: 0 8px 24px rgba(60,110,72,0.3);
+        }
+
+        .token-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #3c6e48;
+            margin-bottom: 0.5rem;
+            font-family: 'Archivo', sans-serif;
+        }
+
+        .token-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #9ea4b3;
+            margin-bottom: 1rem;
+        }
+
+        .token-desc {
+            font-family: 'Roboto Slab', serif;
+            color: #c5c9d4;
+            font-size: 1rem;
+        }
+
+        /* Dice roll section */
+        .dice-section {
+            background: linear-gradient(135deg, #4a4d56 0%, #3a3d46 100%);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            margin-bottom: 3rem;
+            border: 2px solid #5a5d66;
+        }
+
+        h2 {
+            font-family: 'Archivo', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .dice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1.5rem;
+            max-width: 600px;
+        }
+
+        .die-face {
+            aspect-ratio: 1;
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .die-face::after {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+
+        .die-face:nth-child(2) {
+            background: linear-gradient(145deg, #3498db, #2980b9);
+        }
+
+        .die-face:nth-child(3) {
+            background: linear-gradient(145deg, #2ecc71, #27ae60);
+        }
+
+        .die-face:nth-child(4) {
+            background: linear-gradient(145deg, #f39c12, #e67e22);
+        }
+
+        .die-face:nth-child(5) {
+            background: linear-gradient(145deg, #9b59b6, #8e44ad);
+        }
+
+        .die-face:nth-child(6) {
+            background: linear-gradient(145deg, #1abc9c, #16a085);
+        }
+
+        /* Photos section */
+        .photos-section {
+            margin-bottom: 3rem;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .photo-card {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+            aspect-ratio: 4/3;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Action buttons */
+        .action-zone {
+            background: #3c6e48;
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .action-zone h2 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .action-zone p {
+            color: #d4e8dc;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-family: 'Roboto Slab', serif;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            font-family: 'Archivo', sans-serif;
+        }
+
+        .btn-light {
+            background: white;
+            color: #3c6e48;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn-light:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #3c6e48;
+        }
+
+        /* Info cards */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-card {
+            background: linear-gradient(145deg, #3a3d46, #2c2f38);
+            border: 2px solid #4a4d56;
+            border-radius: 16px;
+            padding: 2rem;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: #3c6e48;
+            transform: translateY(-4px);
+        }
+
+        .info-card h3 {
+            font-family: 'Archivo', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #3c6e48;
+            margin-bottom: 1rem;
+        }
+
+        .info-card p {
+            font-family: 'Roboto Slab', serif;
+            color: #c5c9d4;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #9ea4b3;
+            border-top: 1px solid #4a4d56;
+        }
+
+        @media (max-width: 768px) {
+            .dice-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Sydney Tabletop Association</h1>
+            <p class="tagline">Roll initiative. Design games. Level up your craft.</p>
+
+            <div class="token-nav">
+                <a href="https://aftergame.app/groups/tabletop-tuesdays-7229" class="token-link" target="_blank">
+                    <span class="token-icon">📅</span>
+                    Reserve Seat
+                </a>
+                <a href="https://forms.gle/cRo1bBdjbUf9HmZs6" class="token-link" target="_blank">
+                    <span class="token-icon">🎲</span>
+                    Submit Game
+                </a>
+                <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" class="token-link" target="_blank">
+                    <span class="token-icon">📍</span>
+                    Meetup
+                </a>
+                <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" class="token-link" target="_blank">
+                    <span class="token-icon">💬</span>
+                    Community
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="resource-grid">
+            <div class="resource-token">
+                <div class="token-value">550+</div>
+                <div class="token-label">Designers</div>
+                <p class="token-desc">Active members creating board games, card games, and RPGs across Sydney</p>
+            </div>
+            <div class="resource-token">
+                <div class="token-value">6</div>
+                <div class="token-label">Years</div>
+                <p class="token-desc">Weekly Tuesday meetups building Australia's strongest design community</p>
+            </div>
+            <div class="resource-token">
+                <div class="token-value">10+</div>
+                <div class="token-label">Published</div>
+                <p class="token-desc">Games that started at our tables and made it to market</p>
+            </div>
+        </div>
+
+        <div class="dice-section">
+            <h2>Every Session is a New Roll</h2>
+            <p style="color: #c5c9d4; margin-bottom: 2rem; font-family: 'Roboto Slab', serif;">
+                Bring your prototypes, get structured feedback, and iterate toward excellence. From first draft to final product.
+            </p>
+            <div class="dice-grid">
+                <div class="die-face">⚀</div>
+                <div class="die-face">⚁</div>
+                <div class="die-face">⚂</div>
+                <div class="die-face">⚃</div>
+                <div class="die-face">⚄</div>
+                <div class="die-face">⚅</div>
+            </div>
+        </div>
+
+        <div class="photos-section">
+            <h2 style="margin-bottom: 2rem;">The Tables in Action</h2>
+            <div class="photo-grid">
+                <div class="photo-card">
+                    <img src="../assets/game-images/514231781_10163052222767188_727660832430610921_n.jpg" alt="Playtest table">
+                </div>
+                <div class="photo-card">
+                    <img src="../assets/game-images/514435487_10163052222777188_4210842607263094114_n.jpg" alt="Game components">
+                </div>
+                <div class="photo-card">
+                    <img src="../assets/game-images/574344992_811342964982444_8307544848707883945_n.jpg" alt="Community gathering">
+                </div>
+            </div>
+        </div>
+
+        <div class="action-zone">
+            <h2>Ready to Test Your Game?</h2>
+            <p>Join us Tuesday nights for playtesting, feedback, and community support</p>
+            <div class="button-group">
+                <a href="https://aftergame.app/groups/tabletop-tuesdays-7229" class="btn btn-light" target="_blank">Join Next Session</a>
+                <a href="https://forms.gle/cRo1bBdjbUf9HmZs6" class="btn btn-outline" target="_blank">Submit Your Prototype</a>
+            </div>
+        </div>
+
+        <h2 style="margin-bottom: 2rem;">Connect & Collaborate</h2>
+        <div class="info-cards">
+            <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" class="info-card" target="_blank">
+                <h3>📅 Meetup Events</h3>
+                <p>See our schedule, RSVP for sessions, and get event notifications</p>
+            </a>
+            <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" class="info-card" target="_blank">
+                <h3>💬 Facebook Group</h3>
+                <p>Discuss design problems, share prototypes, find playtesters</p>
+            </a>
+            <a href="https://aftergame.app/groups/tabletop-tuesdays-7229" class="info-card" target="_blank">
+                <h3>🎲 Aftergame Hub</h3>
+                <p>Track your game development journey and milestones</p>
+            </a>
+            <a href="https://tgda.org.au/" class="info-card" target="_blank">
+                <h3>🌏 TGDA Network</h3>
+                <p>Join the national community of Australian game designers</p>
+            </a>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Sydney Tabletop Association • Empowering game creators since 2019</p>
+        </footer>
+    </main>
+</body>
+</html>

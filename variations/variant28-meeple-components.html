@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Components</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0ebe5;
+            color: #2d2520;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Meeple-style header */
+        .header-component {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow:
+                0 4px 0 #d4cfc8,
+                0 12px 24px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+        }
+
+        /* Decorative meeples */
+        .meeple-decoration {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        }
+
+        .meeple-decoration::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .meeple-decoration::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -15px;
+            width: 20px;
+            height: 25px;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .meeple-left {
+            top: 1.5rem;
+            left: 1.5rem;
+            background: #e74c3c;
+            opacity: 0.3;
+        }
+
+        .meeple-right {
+            top: 1.5rem;
+            right: 1.5rem;
+            background: #3498db;
+            opacity: 0.3;
+        }
+
+        h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            color: #2d2520;
+            margin-bottom: 1rem;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: #777;
+            font-weight: 300;
+        }
+
+        /* Component grid */
+        .component-shelf {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .component {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow:
+                0 4px 0 #e8e4df,
+                0 8px 16px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .component:hover {
+            transform: translateY(-8px);
+            box-shadow:
+                0 8px 0 #e8e4df,
+                0 16px 32px rgba(0,0,0,0.12);
+        }
+
+        .component-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .component-icon.red {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .component-icon.blue {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+
+        .component-icon.green {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+        }
+
+        .component-icon.yellow {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        }
+
+        .component-icon.purple {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+        }
+
+        .component-value {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #2d2520;
+            margin-bottom: 0.5rem;
+        }
+
+        .component-label {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 0.75rem;
+        }
+
+        .component-desc {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #888;
+        }
+
+        /* Info boxes */
+        .info-box {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow:
+                0 4px 0 #e8e4df,
+                0 8px 16px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: #2d2520;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* Feature tokens */
+        .token-collection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-token {
+            background: #f8f6f1;
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .token-dot {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .token-dot.red { background: #e74c3c; }
+        .token-dot.blue { background: #3498db; }
+        .token-dot.green { background: #2ecc71; }
+        .token-dot.yellow { background: #f39c12; }
+        .token-dot.purple { background: #9b59b6; }
+
+        .token-text {
+            flex-grow: 1;
+        }
+
+        .token-text h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            color: #2d2520;
+            margin-bottom: 0.25rem;
+        }
+
+        .token-text p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Photo components */
+        .photo-components {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .photo-component {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow:
+                0 4px 0 #e8e4df,
+                0 8px 16px rgba(0,0,0,0.08);
+        }
+
+        .photo-component img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-component-label {
+            padding: 1.25rem;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d2520;
+            text-align: center;
+        }
+
+        /* Action components */
+        .action-shelf {
+            background: linear-gradient(135deg, #3c6e48 0%, #2d5236 100%);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 8px 24px rgba(60,110,72,0.3);
+            text-align: center;
+        }
+
+        .action-shelf h2 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .action-shelf-text {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .action-components {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .action-btn {
+            display: block;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 16px;
+            text-decoration: none;
+            color: #2d2520;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 0 rgba(0,0,0,0.1);
+        }
+
+        .action-btn .emoji {
+            display: block;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .meeple-decoration {
+                display: none;
+            }
+
+            .component-shelf,
+            .token-collection,
+            .action-components {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-component">
+            <div class="meeple-decoration meeple-left"></div>
+            <div class="meeple-decoration meeple-right"></div>
+            <h1>Sydney Tabletop Association</h1>
+            <p class="tagline">Where game components come together to create magic</p>
+        </div>
+
+        <div class="component-shelf">
+            <div class="component">
+                <div class="component-icon red">👥</div>
+                <div class="component-value">550+</div>
+                <div class="component-label">Player Tokens</div>
+                <p class="component-desc">Active designers creating board games, card games, and RPGs</p>
+            </div>
+
+            <div class="component">
+                <div class="component-icon blue">📅</div>
+                <div class="component-value">6+</div>
+                <div class="component-label">Turn Tracker</div>
+                <p class="component-desc">Years of weekly Tuesday night sessions</p>
+            </div>
+
+            <div class="component">
+                <div class="component-icon green">🎲</div>
+                <div class="component-value">10+</div>
+                <div class="component-label">Victory Points</div>
+                <p class="component-desc">Published games that started at our tables</p>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h2>Core Mechanics</h2>
+            <div class="token-collection">
+                <div class="feature-token">
+                    <div class="token-dot red">🎯</div>
+                    <div class="token-text">
+                        <h3>Playtest Engine</h3>
+                        <p>Structured feedback rounds every Tuesday</p>
+                    </div>
+                </div>
+
+                <div class="feature-token">
+                    <div class="token-dot blue">⚙️</div>
+                    <div class="token-text">
+                        <h3>Iteration Loop</h3>
+                        <p>Refine mechanics based on real player feedback</p>
+                    </div>
+                </div>
+
+                <div class="feature-token">
+                    <div class="token-dot green">🎨</div>
+                    <div class="token-text">
+                        <h3>Component Design</h3>
+                        <p>Guidance on cards, boards, tokens, and more</p>
+                    </div>
+                </div>
+
+                <div class="feature-token">
+                    <div class="token-dot yellow">📊</div>
+                    <div class="token-text">
+                        <h3>Balance Testing</h3>
+                        <p>Fine-tune game difficulty and player experience</p>
+                    </div>
+                </div>
+
+                <div class="feature-token">
+                    <div class="token-dot purple">🚀</div>
+                    <div class="token-text">
+                        <h3>Publishing Path</h3>
+                        <p>Support from prototype to published product</p>
+                    </div>
+                </div>
+
+                <div class="feature-token">
+                    <div class="token-dot red">🌏</div>
+                    <div class="token-text">
+                        <h3>TGDA Network</h3>
+                        <p>Access to Australia's designer community</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h2>Component Gallery</h2>
+            <div class="photo-components">
+                <div class="photo-component">
+                    <img src="../assets/game-images/514231781_10163052222767188_727660832430610921_n.jpg" alt="Playtest session">
+                    <div class="photo-component-label">Active Play Area</div>
+                </div>
+                <div class="photo-component">
+                    <img src="../assets/game-images/514290366_10163052222787188_6091689680145717254_n.jpg" alt="Game components">
+                    <div class="photo-component-label">Prototype Components</div>
+                </div>
+                <div class="photo-component">
+                    <img src="../assets/game-images/514447119_10163052222782188_1763783488786872225_n.jpg" alt="Community">
+                    <div class="photo-component-label">Designer Assembly</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h2>How the Game Works</h2>
+            <div class="token-collection">
+                <div class="feature-token">
+                    <div class="token-dot green">1️⃣</div>
+                    <div class="token-text">
+                        <h3>Setup Phase</h3>
+                        <p>Bring your prototype to Tuesday night sessions</p>
+                    </div>
+                </div>
+
+                <div class="feature-token">
+                    <div class="token-dot blue">2️⃣</div>
+                    <div class="token-text">
+                        <h3>Action Phase</h3>
+                        <p>Playtest with experienced designers and players</p>
+                    </div>
+                </div>
+
+                <div class="feature-token">
+                    <div class="token-dot yellow">3️⃣</div>
+                    <div class="token-text">
+                        <h3>Resolution Phase</h3>
+                        <p>Collect feedback and identify improvements</p>
+                    </div>
+                </div>
+
+                <div class="feature-token">
+                    <div class="token-dot purple">4️⃣</div>
+                    <div class="token-text">
+                        <h3>End Phase</h3>
+                        <p>Iterate, refine, and return with version 2.0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-shelf">
+            <h2>Take Your Turn</h2>
+            <p class="action-shelf-text">Join the community and start building your game today</p>
+            <div class="action-components">
+                <a href="https://aftergame.app/groups/tabletop-tuesdays-7229" class="action-btn" target="_blank">
+                    <span class="emoji">📍</span>
+                    Reserve Seat
+                </a>
+                <a href="https://forms.gle/cRo1bBdjbUf9HmZs6" class="action-btn" target="_blank">
+                    <span class="emoji">🎲</span>
+                    Submit Game
+                </a>
+                <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" class="action-btn" target="_blank">
+                    <span class="emoji">📅</span>
+                    View Schedule
+                </a>
+                <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" class="action-btn" target="_blank">
+                    <span class="emoji">💬</span>
+                    Join Community
+                </a>
+                <a href="https://tgda.org.au/" class="action-btn" target="_blank">
+                    <span class="emoji">🌏</span>
+                    TGDA Network
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            &copy; 2025 Sydney Tabletop Association • Assembling game designers since 2019
+        </footer>
+    </div>
+</body>
+</html>

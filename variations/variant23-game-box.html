@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Game Box</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: #1a1a2e;
+            color: #e8e9ed;
+        }
+
+        /* Game box container */
+        .game-box {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: linear-gradient(145deg, #ed1b2f 0%, #c41424 100%);
+            border: 8px solid #0f0f1e;
+            border-radius: 8px;
+            box-shadow:
+                0 20px 40px rgba(0,0,0,0.5),
+                inset 0 2px 0 rgba(255,255,255,0.2),
+                inset 0 -2px 0 rgba(0,0,0,0.3);
+            padding: 3rem 2.5rem;
+            position: relative;
+        }
+
+        .game-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(0,0,0,0.03) 10px,
+                rgba(0,0,0,0.03) 20px
+            );
+            pointer-events: none;
+            border-radius: 2px;
+        }
+
+        .box-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Box lid label */
+        .box-label {
+            background: rgba(0,0,0,0.3);
+            border: 2px solid rgba(255,255,255,0.4);
+            border-radius: 4px;
+            padding: 0.5rem 1rem;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            color: #ffffff;
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            color: #ffffff;
+            text-shadow:
+                3px 3px 0 rgba(0,0,0,0.5),
+                -1px -1px 0 rgba(255,255,255,0.1);
+            letter-spacing: 0.02em;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #ffd700;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 2rem;
+        }
+
+        /* Info panel - like back of box */
+        .info-panel {
+            background: rgba(255,255,255,0.95);
+            color: #1a1a2e;
+            padding: 2rem;
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .info-panel h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: #ed1b2f;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .info-panel p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        /* Game stats - like box specs */
+        .game-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .spec-box {
+            background: rgba(0,0,0,0.4);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 4px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .spec-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .spec-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: #ffd700;
+            margin-bottom: 0.25rem;
+        }
+
+        .spec-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #ffffff;
+            opacity: 0.9;
+        }
+
+        /* Components list */
+        .components-list {
+            background: rgba(255,255,255,0.95);
+            color: #1a1a2e;
+            padding: 2rem;
+            border-radius: 4px;
+            margin-bottom: 2rem;
+        }
+
+        .components-list h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: #ed1b2f;
+            margin-bottom: 1rem;
+        }
+
+        .components-list ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .components-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .components-list li::before {
+            content: '✓';
+            color: #ed1b2f;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Photo showcase */
+        .photo-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .showcase-item {
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            aspect-ratio: 4/3;
+        }
+
+        .showcase-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Action buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #ffd700;
+            color: #1a1a2e;
+            box-shadow: 0 4px 0 #d4af37;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #d4af37;
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 0 #d4af37;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 3px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #ed1b2f;
+        }
+
+        /* Bottom section */
+        .bottom-section {
+            background: #0f0f1e;
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .link-box {
+            background: #1a1a2e;
+            border: 2px solid #ed1b2f;
+            border-radius: 4px;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .link-box:hover {
+            background: #ed1b2f;
+            transform: translateY(-4px);
+            box-shadow: 0 6px 16px rgba(237, 27, 47, 0.4);
+        }
+
+        .link-box h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+        }
+
+        .link-box p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #e8e9ed;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .game-box {
+                margin: 1rem;
+                padding: 2rem 1.5rem;
+            }
+
+            .game-specs {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-box">
+        <div class="box-content">
+            <div class="box-label">EST. 2019 • SYDNEY, AUSTRALIA</div>
+            <h1>SYDNEY TABLETOP ASSOCIATION</h1>
+            <p class="subtitle">Design • Playtest • Publish</p>
+
+            <div class="game-specs">
+                <div class="spec-box">
+                    <div class="spec-icon">👥</div>
+                    <div class="spec-value">550+</div>
+                    <div class="spec-label">Designers</div>
+                </div>
+                <div class="spec-box">
+                    <div class="spec-icon">📅</div>
+                    <div class="spec-value">6+</div>
+                    <div class="spec-label">Years</div>
+                </div>
+                <div class="spec-box">
+                    <div class="spec-icon">🎲</div>
+                    <div class="spec-value">10+</div>
+                    <div class="spec-label">Published</div>
+                </div>
+                <div class="spec-box">
+                    <div class="spec-icon">⭐</div>
+                    <div class="spec-value">∞</div>
+                    <div class="spec-label">Ideas</div>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <h2>About This Experience</h2>
+                <p>
+                    Sydney Tabletop Association brings together game designers every Tuesday night for structured playtesting,
+                    constructive feedback, and community support. Whether you're sketching your first prototype or polishing
+                    a game for publication, our tables are where ideas become reality.
+                </p>
+                <p>
+                    From board games to card games to tabletop RPGs, we welcome all genres and experience levels.
+                    Join Australia's most active game design community and turn your vision into a playable masterpiece.
+                </p>
+            </div>
+
+            <div class="photo-showcase">
+                <div class="showcase-item">
+                    <img src="../assets/game-images/514231781_10163052222767188_727660832430610921_n.jpg" alt="Playtest session">
+                </div>
+                <div class="showcase-item">
+                    <img src="../assets/game-images/514290366_10163052222787188_6091689680145717254_n.jpg" alt="Game components">
+                </div>
+                <div class="showcase-item">
+                    <img src="../assets/game-images/514447119_10163052222782188_1763783488786872225_n.jpg" alt="Community">
+                </div>
+            </div>
+
+            <div class="components-list">
+                <h3>What's Included Every Session</h3>
+                <ul>
+                    <li>Dedicated playtest tables</li>
+                    <li>Experienced designers as playtesters</li>
+                    <li>Structured feedback forms</li>
+                    <li>Industry connections</li>
+                    <li>Publishing guidance</li>
+                    <li>Component prototyping tips</li>
+                    <li>Convention showcase opportunities</li>
+                    <li>Access to TGDA resources</li>
+                </ul>
+            </div>
+
+            <div class="action-buttons">
+                <a href="https://aftergame.app/groups/tabletop-tuesdays-7229" class="btn btn-primary" target="_blank">RESERVE YOUR SPOT</a>
+                <a href="https://forms.gle/cRo1bBdjbUf9HmZs6" class="btn btn-secondary" target="_blank">SUBMIT A GAME</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-section">
+        <div class="container">
+            <h2 style="font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: #ffd700; text-align: center; margin-bottom: 2rem;">
+                CONNECT WITH THE COMMUNITY
+            </h2>
+
+            <div class="links-grid">
+                <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" class="link-box" target="_blank">
+                    <h4>📅 MEETUP</h4>
+                    <p>Browse our weekly schedule and RSVP for Tuesday sessions</p>
+                </a>
+                <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" class="link-box" target="_blank">
+                    <h4>💬 FACEBOOK</h4>
+                    <p>Join discussions, share progress, find collaborators</p>
+                </a>
+                <a href="https://aftergame.app/groups/tabletop-tuesdays-7229" class="link-box" target="_blank">
+                    <h4>🎮 AFTERGAME</h4>
+                    <p>Track your game development journey and milestones</p>
+                </a>
+                <a href="https://tgda.org.au/" class="link-box" target="_blank">
+                    <h4>🌏 TGDA</h4>
+                    <p>Connect with game designers across Australia</p>
+                </a>
+            </div>
+
+            <footer>
+                &copy; 2025 Sydney Tabletop Association • Where game designers become publishers
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Card Deck</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: #1a1a2e;
+            background-image: radial-gradient(circle at 25% 25%, rgba(87, 2, 16, 0.1) 0%, transparent 50%),
+                              radial-gradient(circle at 75% 75%, rgba(60, 110, 72, 0.1) 0%, transparent 50%);
+            color: #e8e9ed;
+            padding: 3rem 1rem;
+            min-height: 100vh;
+        }
+
+        .deck-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header card */
+        .title-card {
+            background: linear-gradient(135deg, #570210 0%, #3c0a10 100%);
+            border-radius: 16px;
+            padding: 4rem 3rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+        }
+
+        .title-card::before {
+            content: '♠ ♥ ♣ ♦';
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 3rem;
+            opacity: 0.1;
+            letter-spacing: 1rem;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 900;
+            color: #ffd700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        /* Card spread layout */
+        .card-spread {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            perspective: 1000px;
+        }
+
+        .playing-card {
+            background: white;
+            border-radius: 12px;
+            padding: 0;
+            min-height: 380px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            position: relative;
+            transition: all 0.4s ease;
+            transform-style: preserve-3d;
+        }
+
+        .playing-card:hover {
+            transform: translateY(-16px) rotateZ(-2deg);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.6);
+        }
+
+        .card-suit {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: 2.5rem;
+        }
+
+        .card-suit.red { color: #e74c3c; }
+        .card-suit.black { color: #2d2520; }
+
+        .card-rank {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #2d2520;
+        }
+
+        .card-content {
+            padding: 5rem 2rem 2rem 2rem;
+            color: #2d2520;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #570210;
+        }
+
+        .card-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #2d2520;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-description {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        /* Face cards (special design) */
+        .face-card {
+            background: linear-gradient(135deg, #ffd700 0%, #f39c12 100%);
+            color: #2d2520;
+        }
+
+        .face-card .card-content {
+            color: #2d2520;
+        }
+
+        .face-card .card-title {
+            color: #570210;
+        }
+
+        /* Hand of cards */
+        .hand-section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 700;
+            color: #ffd700;
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .hand-spread {
+            display: flex;
+            justify-content: center;
+            gap: -3rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+            padding: 2rem;
+        }
+
+        .hand-card {
+            width: 240px;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+            transform: rotate(var(--rotation));
+        }
+
+        .hand-card:hover {
+            transform: rotate(0deg) translateY(-20px) scale(1.05);
+            z-index: 10;
+        }
+
+        .hand-card:nth-child(1) { --rotation: -12deg; }
+        .hand-card:nth-child(2) { --rotation: -6deg; }
+        .hand-card:nth-child(3) { --rotation: 0deg; }
+        .hand-card:nth-child(4) { --rotation: 6deg; }
+        .hand-card:nth-child(5) { --rotation: 12deg; }
+
+        .hand-card .icon {
+            font-size: 2.5rem;
+            text-align: center;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .hand-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            text-align: center;
+            color: #570210;
+            margin-bottom: 0.75rem;
+        }
+
+        .hand-card p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #555;
+            text-align: center;
+        }
+
+        /* Photo cards */
+        .photo-hand {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .photo-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.6);
+        }
+
+        .photo-card img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-card-label {
+            padding: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #570210;
+            text-align: center;
+        }
+
+        /* Action deck */
+        .action-deck {
+            background: linear-gradient(135deg, #3c6e48 0%, #2d5236 100%);
+            border-radius: 16px;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+            margin-bottom: 3rem;
+        }
+
+        .action-deck h2 {
+            color: #ffd700;
+            margin-bottom: 1.5rem;
+        }
+
+        .action-deck-text {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2.5rem;
+        }
+
+        .action-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .action-card {
+            display: block;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            text-decoration: none;
+            color: #2d2520;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .action-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+        }
+
+        .action-card .emoji {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .action-card .label {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #570210;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hand-spread {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hand-card {
+                transform: rotate(0deg) !important;
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="deck-container">
+        <div class="title-card">
+            <h1>Sydney Tabletop Association</h1>
+            <p class="subtitle">Deal yourself into the game design community</p>
+        </div>
+
+        <div class="card-spread">
+            <div class="playing-card">
+                <div class="card-suit red">♥</div>
+                <div class="card-rank">A</div>
+                <div class="card-content">
+                    <h3 class="card-title">Community</h3>
+                    <div class="card-value">550+</div>
+                    <p class="card-description">Active game designers creating board games, card games, and tabletop RPGs across Sydney</p>
+                </div>
+            </div>
+
+            <div class="playing-card face-card">
+                <div class="card-suit black">♠</div>
+                <div class="card-rank">K</div>
+                <div class="card-content">
+                    <h3 class="card-title">Experience</h3>
+                    <div class="card-value">6+ Years</div>
+                    <p class="card-description">Weekly Tuesday sessions since 2019, building Australia's premier design community</p>
+                </div>
+            </div>
+
+            <div class="playing-card">
+                <div class="card-suit red">♦</div>
+                <div class="card-rank">Q</div>
+                <div class="card-content">
+                    <h3 class="card-title">Success</h3>
+                    <div class="card-value">10+</div>
+                    <p class="card-description">Published games that started as prototypes at our playtest tables</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hand-section">
+            <h2>Your Winning Hand</h2>
+            <div class="hand-spread">
+                <div class="hand-card">
+                    <span class="icon">🎯</span>
+                    <h3>Playtest Tables</h3>
+                    <p>Structured feedback sessions every Tuesday night</p>
+                </div>
+                <div class="hand-card">
+                    <span class="icon">⚙️</span>
+                    <h3>Iterate Fast</h3>
+                    <p>Rapid prototyping and refinement cycles</p>
+                </div>
+                <div class="hand-card">
+                    <span class="icon">🎨</span>
+                    <h3>Design Support</h3>
+                    <p>Guidance on mechanics, balance, and components</p>
+                </div>
+                <div class="hand-card">
+                    <span class="icon">🌏</span>
+                    <h3>TGDA Network</h3>
+                    <p>Access to national designer community</p>
+                </div>
+                <div class="hand-card">
+                    <span class="icon">🚀</span>
+                    <h3>Publishing Path</h3>
+                    <p>Support from prototype to published game</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hand-section">
+            <h2>The Table in Play</h2>
+            <div class="photo-hand">
+                <div class="photo-card">
+                    <img src="../assets/game-images/514231781_10163052222767188_727660832430610921_n.jpg" alt="Playtest session">
+                    <div class="photo-card-label">Active Playtest Tables</div>
+                </div>
+                <div class="photo-card">
+                    <img src="../assets/game-images/514290366_10163052222787188_6091689680145717254_n.jpg" alt="Prototypes">
+                    <div class="photo-card-label">Games in Development</div>
+                </div>
+                <div class="photo-card">
+                    <img src="../assets/game-images/514447119_10163052222782188_1763783488786872225_n.jpg" alt="Community">
+                    <div class="photo-card-label">Designer Collaboration</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-deck">
+            <h2>Play Your Cards</h2>
+            <p class="action-deck-text">Join the game and start building your tabletop masterpiece</p>
+            <div class="action-cards">
+                <a href="https://aftergame.app/groups/tabletop-tuesdays-7229" class="action-card" target="_blank">
+                    <span class="emoji">📍</span>
+                    <span class="label">Reserve Seat</span>
+                </a>
+                <a href="https://forms.gle/cRo1bBdjbUf9HmZs6" class="action-card" target="_blank">
+                    <span class="emoji">🎲</span>
+                    <span class="label">Submit Game</span>
+                </a>
+                <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" class="action-card" target="_blank">
+                    <span class="emoji">📅</span>
+                    <span class="label">View Schedule</span>
+                </a>
+                <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" class="action-card" target="_blank">
+                    <span class="emoji">💬</span>
+                    <span class="label">Join Community</span>
+                </a>
+                <a href="https://tgda.org.au/" class="action-card" target="_blank">
+                    <span class="emoji">🌏</span>
+                    <span class="label">TGDA Network</span>
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            &copy; 2025 Sydney Tabletop Association • Shuffling the deck since 2019
+        </footer>
+    </div>
+</body>
+</html>

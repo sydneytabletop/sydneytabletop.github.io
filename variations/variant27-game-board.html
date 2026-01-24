@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Game Board</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #2d5236;
+            background-image:
+                linear-gradient(45deg, #3c6e48 25%, transparent 25%),
+                linear-gradient(-45deg, #3c6e48 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #3c6e48 75%),
+                linear-gradient(-45deg, transparent 75%, #3c6e48 75%);
+            background-size: 40px 40px;
+            background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+            padding: 2rem 1rem;
+        }
+
+        .game-board {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fef9f0;
+            border: 8px solid #2d2520;
+            border-radius: 12px;
+            box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+            padding: 2rem;
+        }
+
+        /* Board header */
+        .board-header {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            border: 4px solid #2d2520;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            position: relative;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+
+        .board-header::before,
+        .board-header::after {
+            content: '★';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .board-header::before {
+            left: 1rem;
+        }
+
+        .board-header::after {
+            right: 1rem;
+        }
+
+        h1 {
+            font-family: 'Bangers', cursive;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            color: white;
+            text-shadow:
+                3px 3px 0 #2d2520,
+                -1px -1px 0 #2d2520,
+                1px -1px 0 #2d2520,
+                -1px 1px 0 #2d2520;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        /* Tile grid */
+        .tile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .board-tile {
+            background: white;
+            border: 4px solid #2d2520;
+            border-radius: 8px;
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 4px 4px 0 rgba(45, 37, 32, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .board-tile:hover {
+            transform: translateY(-8px) rotate(-2deg);
+            box-shadow: 8px 8px 0 rgba(45, 37, 32, 0.3);
+        }
+
+        .tile-header {
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+            color: white;
+        }
+
+        .tile-header.orange {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        }
+
+        .tile-header.red {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .tile-header.blue {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+
+        .tile-header.green {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+        }
+
+        .tile-header.purple {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+        }
+
+        .tile-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .tile-title {
+            font-family: 'Bangers', cursive;
+            font-size: 1.8rem;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+        }
+
+        .tile-body {
+            padding: 1.5rem;
+            background: white;
+        }
+
+        .tile-value {
+            font-family: 'Bangers', cursive;
+            font-size: 3rem;
+            color: #2d2520;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .tile-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #555;
+            text-align: center;
+        }
+
+        /* Path/steps section */
+        .path-section {
+            background: white;
+            border: 4px solid #2d2520;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 4px 4px 0 rgba(45, 37, 32, 0.3);
+        }
+
+        h2 {
+            font-family: 'Bangers', cursive;
+            font-size: 2.5rem;
+            color: #2d2520;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .path-tiles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .path-tile {
+            background: linear-gradient(135deg, #fef9f0 0%, #f8f6f1 100%);
+            border: 3px solid #2d2520;
+            border-radius: 8px;
+            padding: 1.5rem;
+            position: relative;
+            text-align: center;
+        }
+
+        .path-number {
+            position: absolute;
+            top: -1.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: #f39c12;
+            border: 3px solid #2d2520;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bangers', cursive;
+            font-size: 1.8rem;
+            color: white;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+        }
+
+        .path-tile h3 {
+            font-family: 'Bangers', cursive;
+            font-size: 1.4rem;
+            margin: 1rem 0 0.75rem 0;
+            color: #2d2520;
+        }
+
+        .path-tile p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* Photo spaces */
+        .photo-spaces {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .photo-space {
+            background: white;
+            border: 4px solid #2d2520;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 4px 4px 0 rgba(45, 37, 32, 0.3);
+        }
+
+        .photo-space img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-label {
+            padding: 1rem;
+            text-align: center;
+            font-family: 'Bangers', cursive;
+            font-size: 1.2rem;
+            color: #2d2520;
+            background: #f8f6f1;
+        }
+
+        /* Action tiles */
+        .action-tiles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-tile {
+            display: block;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #3c6e48 0%, #2d5236 100%);
+            border: 4px solid #2d2520;
+            border-radius: 8px;
+            text-decoration: none;
+            text-align: center;
+            color: white;
+            font-family: 'Bangers', cursive;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            box-shadow: 4px 4px 0 rgba(45, 37, 32, 0.3);
+        }
+
+        .action-tile:hover {
+            transform: translateY(-6px);
+            box-shadow: 6px 6px 0 rgba(45, 37, 32, 0.3);
+        }
+
+        .action-tile .icon {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        .board-footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: #f8f6f1;
+            border: 3px solid #2d2520;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .tile-grid,
+            .path-tiles {
+                grid-template-columns: 1fr;
+            }
+
+            .board-header::before,
+            .board-header::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-board">
+        <div class="board-header">
+            <h1>SYDNEY TABLETOP ASSOCIATION</h1>
+            <p class="tagline">Design • Test • Publish • Repeat!</p>
+        </div>
+
+        <div class="tile-grid">
+            <div class="board-tile">
+                <div class="tile-header orange">
+                    <span class="tile-icon">👥</span>
+                    <h3 class="tile-title">DESIGNERS</h3>
+                </div>
+                <div class="tile-body">
+                    <div class="tile-value">550+</div>
+                    <p class="tile-description">Active creators building board games, card games, and RPGs</p>
+                </div>
+            </div>
+
+            <div class="board-tile">
+                <div class="tile-header red">
+                    <span class="tile-icon">📅</span>
+                    <h3 class="tile-title">SESSIONS</h3>
+                </div>
+                <div class="tile-body">
+                    <div class="tile-value">6+ YEARS</div>
+                    <p class="tile-description">Weekly Tuesday nights since 2019</p>
+                </div>
+            </div>
+
+            <div class="board-tile">
+                <div class="tile-header green">
+                    <span class="tile-icon">🎲</span>
+                    <h3 class="tile-title">PUBLISHED</h3>
+                </div>
+                <div class="tile-body">
+                    <div class="tile-value">10+</div>
+                    <p class="tile-description">Games that made it from our tables to market</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="path-section">
+            <h2>FOLLOW THE PATH TO VICTORY!</h2>
+            <div class="path-tiles">
+                <div class="path-tile">
+                    <div class="path-number">1</div>
+                    <h3>START</h3>
+                    <p>Bring your prototype in any state — sketch, cards, or polished components</p>
+                </div>
+                <div class="path-tile">
+                    <div class="path-number">2</div>
+                    <h3>PLAYTEST</h3>
+                    <p>Get honest feedback from experienced designers and players</p>
+                </div>
+                <div class="path-tile">
+                    <div class="path-number">3</div>
+                    <h3>REFINE</h3>
+                    <p>Iterate on mechanics, balance, and components based on feedback</p>
+                </div>
+                <div class="path-tile">
+                    <div class="path-number">4</div>
+                    <h3>FINISH</h3>
+                    <p>Showcase at conventions, pitch to publishers, or launch your game!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="path-section">
+            <h2>GAME IN PROGRESS!</h2>
+            <div class="photo-spaces">
+                <div class="photo-space">
+                    <img src="../assets/game-images/514231781_10163052222767188_727660832430610921_n.jpg" alt="Playtest">
+                    <div class="photo-label">PLAYTEST ZONE</div>
+                </div>
+                <div class="photo-space">
+                    <img src="../assets/game-images/514290366_10163052222787188_6091689680145717254_n.jpg" alt="Components">
+                    <div class="photo-label">COMPONENTS HQ</div>
+                </div>
+                <div class="photo-space">
+                    <img src="../assets/game-images/514447119_10163052222782188_1763783488786872225_n.jpg" alt="Community">
+                    <div class="photo-label">DESIGNER GUILD</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="path-section">
+            <h2>MAKE YOUR MOVE!</h2>
+            <div class="action-tiles">
+                <a href="https://aftergame.app/groups/tabletop-tuesdays-7229" class="action-tile" target="_blank">
+                    <span class="icon">📍</span>
+                    RESERVE SPOT
+                </a>
+                <a href="https://forms.gle/cRo1bBdjbUf9HmZs6" class="action-tile" target="_blank">
+                    <span class="icon">🎲</span>
+                    SUBMIT GAME
+                </a>
+                <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" class="action-tile" target="_blank">
+                    <span class="icon">📅</span>
+                    SEE SCHEDULE
+                </a>
+                <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" class="action-tile" target="_blank">
+                    <span class="icon">💬</span>
+                    JOIN GROUP
+                </a>
+                <a href="https://tgda.org.au/" class="action-tile" target="_blank">
+                    <span class="icon">🌏</span>
+                    TGDA NETWORK
+                </a>
+            </div>
+        </div>
+
+        <div class="board-footer">
+            <p>&copy; 2025 Sydney Tabletop Association • Rolling since 2019 • Sydney, Australia</p>
+        </div>
+    </div>
+</body>
+</html>

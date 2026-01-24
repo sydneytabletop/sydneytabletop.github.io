@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Playtest Table</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Merriweather:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #8b7355 0%, #6b5644 100%);
+            color: #2d2520;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Wood grain texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,.03) 2px, rgba(0,0,0,.03) 4px),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.03) 2px, rgba(0,0,0,.03) 4px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .table-surface {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Card-like containers */
+        .card {
+            background: #fefefe;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow:
+                0 4px 6px rgba(0,0,0,0.1),
+                0 1px 3px rgba(0,0,0,0.08),
+                inset 0 1px 0 rgba(255,255,255,0.5);
+            transform: rotate(-0.5deg);
+            border: 1px solid #e8e4df;
+        }
+
+        .card:nth-child(even) {
+            transform: rotate(0.5deg);
+        }
+
+        .card.hero {
+            background: linear-gradient(135deg, #fff 0%, #f8f6f3 100%);
+            padding: 3.5rem;
+            transform: rotate(0deg);
+            border: 2px solid #d4cfc8;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            color: #570210;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 600;
+            color: #570210;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2d2520;
+            margin-bottom: 0.8rem;
+        }
+
+        p {
+            font-family: 'Merriweather', serif;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #4a4238;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #2d2520;
+        }
+
+        /* Dice decoration */
+        .dice-scatter {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .die {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(145deg, #ff6b6b, #d63031);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transform: rotate(var(--rotation));
+        }
+
+        .die:nth-child(1) { --rotation: -12deg; }
+        .die:nth-child(2) { --rotation: 8deg; background: linear-gradient(145deg, #4ecdc4, #2ecc71); }
+        .die:nth-child(3) { --rotation: -5deg; background: linear-gradient(145deg, #f39c12, #e67e22); }
+        .die:nth-child(4) { --rotation: 15deg; background: linear-gradient(145deg, #9b59b6, #8e44ad); }
+
+        /* Stats grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: #f8f6f3;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #570210;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #570210;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: #6b5644;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Buttons */
+        .button-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary {
+            background: #570210;
+            color: white;
+            box-shadow: 0 4px 12px rgba(87, 2, 16, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #7a0316;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(87, 2, 16, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #570210;
+            border: 2px solid #570210;
+        }
+
+        .btn-secondary:hover {
+            background: #570210;
+            color: white;
+        }
+
+        /* Image container */
+        .game-photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .photo-frame {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            aspect-ratio: 4/3;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Process cards */
+        .process-steps {
+            display: grid;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .step {
+            display: flex;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            background: #570210;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .step-content h3 {
+            margin-top: 0.3rem;
+        }
+
+        /* Links */
+        .link-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .link-card {
+            background: #f8f6f3;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            color: inherit;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .link-card:hover {
+            border-color: #570210;
+            transform: translateY(-4px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
+
+        .link-card h3 {
+            color: #570210;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #f8f6f3;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                padding: 1.5rem;
+                transform: rotate(0deg) !important;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .step {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="table-surface">
+        <div class="card hero">
+            <h1>Sydney Tabletop Association</h1>
+            <p>Where game designers gather to playtest, iterate, and publish. Pull up a chair — every Tuesday night, we transform ideas into polished tabletop experiences.</p>
+
+            <div class="dice-scatter">
+                <div class="die">6</div>
+                <div class="die">4</div>
+                <div class="die">5</div>
+                <div class="die">2</div>
+            </div>
+
+            <div class="button-row">
+                <a href="https://aftergame.app/groups/tabletop-tuesdays-7229" class="btn btn-primary" target="_blank">Join Next Session</a>
+                <a href="https://forms.gle/cRo1bBdjbUf9HmZs6" class="btn btn-secondary" target="_blank">Submit Your Game</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>By the Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">550+</div>
+                    <div class="stat-label">Game Designers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">6+</div>
+                    <div class="stat-label">Years Running</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Published Games</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Ideas Tested</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>See It In Action</h2>
+            <div class="game-photos">
+                <div class="photo-frame">
+                    <img src="../assets/game-images/514231781_10163052222767188_727660832430610921_n.jpg" alt="Playtest session">
+                </div>
+                <div class="photo-frame">
+                    <img src="../assets/game-images/514290366_10163052222787188_6091689680145717254_n.jpg" alt="Game components">
+                </div>
+                <div class="photo-frame">
+                    <img src="../assets/game-images/514447119_10163052222782188_1763783488786872225_n.jpg" alt="Designers collaborating">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>How It Works</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Show Up With Your Prototype</h3>
+                        <p>Bring your game in any state — napkin sketch, print-and-play, or nearly finished. We welcome all stages.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Playtest at the Table</h3>
+                        <p>Sit down with fellow designers and players who give honest, constructive feedback on mechanics, balance, and fun.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Iterate & Improve</h3>
+                        <p>Take notes, refine your rules, adjust components. Return next week with version 2.0 and keep polishing.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Showcase & Publish</h3>
+                        <p>When your game is ready, we help you demo at conventions, pitch to publishers, or crowdfund your vision.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Connect With the Community</h2>
+            <div class="link-cards">
+                <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" class="link-card" target="_blank">
+                    <h3>📅 Meetup</h3>
+                    <p>RSVP for upcoming Tuesday sessions and special events</p>
+                </a>
+                <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" class="link-card" target="_blank">
+                    <h3>💬 Facebook Group</h3>
+                    <p>Join discussions, share progress, find collaborators</p>
+                </a>
+                <a href="https://aftergame.app/groups/tabletop-tuesdays-7229" class="link-card" target="_blank">
+                    <h3>🎲 Aftergame</h3>
+                    <p>Track your playtests and game development journey</p>
+                </a>
+                <a href="https://tgda.org.au/" class="link-card" target="_blank">
+                    <h3>🌏 TGDA Network</h3>
+                    <p>Connect with game designers across Australia</p>
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Sydney Tabletop Association • Designed for analog creators</p>
+        </footer>
+    </div>
+</body>
+</html>

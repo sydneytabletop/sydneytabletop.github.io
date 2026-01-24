@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Character Sheet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #e8dcc7;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+            color: #2d2520;
+            padding: 2rem 1rem;
+        }
+
+        .character-sheet {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fef9f0;
+            border: 3px solid #2d2520;
+            box-shadow:
+                0 0 0 6px #8b7355,
+                0 0 0 9px #2d2520,
+                0 12px 32px rgba(0,0,0,0.3);
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        /* Decorative corners */
+        .character-sheet::before,
+        .character-sheet::after {
+            content: '⚔';
+            position: absolute;
+            font-size: 2rem;
+            color: #8b7355;
+        }
+
+        .character-sheet::before {
+            top: 1rem;
+            left: 1rem;
+        }
+
+        .character-sheet::after {
+            top: 1rem;
+            right: 1rem;
+        }
+
+        /* Header section */
+        .sheet-header {
+            text-align: center;
+            padding-bottom: 2rem;
+            border-bottom: 3px double #2d2520;
+            margin-bottom: 2rem;
+        }
+
+        .character-name {
+            font-family: 'Special Elite', monospace;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: #2d2520;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .character-class {
+            font-family: 'Special Elite', monospace;
+            font-size: 1.2rem;
+            color: #8b7355;
+            letter-spacing: 0.1em;
+        }
+
+        /* Attribute boxes */
+        .attributes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .attribute-box {
+            background: white;
+            border: 2px solid #2d2520;
+            padding: 1rem;
+            text-align: center;
+            position: relative;
+            box-shadow: 3px 3px 0 rgba(45, 37, 32, 0.2);
+        }
+
+        .attribute-label {
+            font-family: 'Special Elite', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .attribute-value {
+            font-family: 'Special Elite', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #8b7355;
+        }
+
+        /* Skills section */
+        .skills-section {
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-family: 'Special Elite', monospace;
+            font-size: 1.8rem;
+            color: #2d2520;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #2d2520;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: #f8f6f1;
+            border: 1px solid #d4cfc8;
+            border-radius: 4px;
+        }
+
+        .skill-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #2d2520;
+            background: white;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .skill-checkbox.checked::after {
+            content: '✓';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #8b7355;
+        }
+
+        .skill-name {
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+            color: #2d2520;
+        }
+
+        /* Equipment section */
+        .equipment-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .equipment-list li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: white;
+            border: 2px solid #2d2520;
+            border-left: 6px solid #8b7355;
+            box-shadow: 2px 2px 0 rgba(45, 37, 32, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .item-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .item-details {
+            flex-grow: 1;
+        }
+
+        .item-name {
+            font-family: 'Special Elite', monospace;
+            font-size: 1.1rem;
+            color: #2d2520;
+            font-weight: 700;
+        }
+
+        .item-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.25rem;
+        }
+
+        /* Photo frames */
+        .photo-section {
+            margin-bottom: 2rem;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .photo-frame {
+            background: white;
+            border: 3px solid #2d2520;
+            padding: 0.5rem;
+            box-shadow: 4px 4px 0 rgba(45, 37, 32, 0.3);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            display: block;
+            border: 1px solid #d4cfc8;
+        }
+
+        .photo-label {
+            font-family: 'Special Elite', monospace;
+            text-align: center;
+            padding: 0.75rem 0 0 0;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* Story/bio section */
+        .story-section {
+            background: #f8f6f1;
+            border: 2px dashed #8b7355;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .story-section h3 {
+            font-family: 'Special Elite', monospace;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #8b7355;
+        }
+
+        .story-section p {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        /* Action buttons */
+        .action-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-button {
+            display: block;
+            padding: 1.25rem;
+            background: #8b7355;
+            border: 3px solid #2d2520;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            font-family: 'Special Elite', monospace;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+            box-shadow: 3px 3px 0 rgba(45, 37, 32, 0.3);
+        }
+
+        .action-button:hover {
+            background: #6b5644;
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 rgba(45, 37, 32, 0.3);
+        }
+
+        /* Footer */
+        .sheet-footer {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 2px solid #d4cfc8;
+            font-family: 'Special Elite', monospace;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            .character-sheet {
+                padding: 1.5rem;
+            }
+
+            .attributes {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .skill-grid,
+            .action-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="character-sheet">
+        <div class="sheet-header">
+            <h1 class="character-name">Sydney Tabletop Association</h1>
+            <p class="character-class">Game Design Guild • Est. 2019</p>
+        </div>
+
+        <div class="attributes">
+            <div class="attribute-box">
+                <div class="attribute-label">Designers</div>
+                <div class="attribute-value">550+</div>
+            </div>
+            <div class="attribute-box">
+                <div class="attribute-label">Years Active</div>
+                <div class="attribute-value">6+</div>
+            </div>
+            <div class="attribute-box">
+                <div class="attribute-label">Published</div>
+                <div class="attribute-value">10+</div>
+            </div>
+        </div>
+
+        <div class="skills-section">
+            <h2>Core Abilities</h2>
+            <div class="skill-grid">
+                <div class="skill-item">
+                    <div class="skill-checkbox checked"></div>
+                    <span class="skill-name">Prototype Development</span>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-checkbox checked"></div>
+                    <span class="skill-name">Structured Playtesting</span>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-checkbox checked"></div>
+                    <span class="skill-name">Rules Refinement</span>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-checkbox checked"></div>
+                    <span class="skill-name">Component Design</span>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-checkbox checked"></div>
+                    <span class="skill-name">Balance Testing</span>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-checkbox checked"></div>
+                    <span class="skill-name">Publishing Guidance</span>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-checkbox checked"></div>
+                    <span class="skill-name">Community Feedback</span>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-checkbox checked"></div>
+                    <span class="skill-name">Convention Showcasing</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="skills-section">
+            <h2>Equipment & Resources</h2>
+            <ul class="equipment-list">
+                <li>
+                    <span class="item-icon">📅</span>
+                    <div class="item-details">
+                        <div class="item-name">Weekly Tuesday Sessions</div>
+                        <div class="item-description">Dedicated playtest tables every week for all genres and experience levels</div>
+                    </div>
+                </li>
+                <li>
+                    <span class="item-icon">👥</span>
+                    <div class="item-details">
+                        <div class="item-name">Designer Community</div>
+                        <div class="item-description">550+ active members creating board games, card games, and RPGs</div>
+                    </div>
+                </li>
+                <li>
+                    <span class="item-icon">🌏</span>
+                    <div class="item-details">
+                        <div class="item-name">TGDA Network Access</div>
+                        <div class="item-description">Connection to Australia's national tabletop design community</div>
+                    </div>
+                </li>
+                <li>
+                    <span class="item-icon">🎲</span>
+                    <div class="item-details">
+                        <div class="item-name">Publishing Pipeline</div>
+                        <div class="item-description">Support from prototype to published game, including convention demos</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="story-section">
+            <h3>Campaign Story</h3>
+            <p>
+                Since 2019, Sydney Tabletop Association has been the gathering point for game designers across Sydney.
+                Every Tuesday night, creators bring their prototypes—from napkin sketches to polished pre-production
+                games—to test, iterate, and refine at our playtest tables.
+            </p>
+            <p>
+                Whether you're designing your first board game, crafting a tactical card game, or building an immersive
+                tabletop RPG, our community provides the structured feedback and collaborative support you need to
+                level up your design skills and bring your vision to life.
+            </p>
+        </div>
+
+        <div class="photo-section">
+            <h2>Quest Gallery</h2>
+            <div class="photo-grid">
+                <div class="photo-frame">
+                    <img src="../assets/game-images/514231781_10163052222767188_727660832430610921_n.jpg" alt="Playtest session">
+                    <div class="photo-label">Playtest Tables in Action</div>
+                </div>
+                <div class="photo-frame">
+                    <img src="../assets/game-images/514290366_10163052222787188_6091689680145717254_n.jpg" alt="Game components">
+                    <div class="photo-label">Prototypes Under Development</div>
+                </div>
+                <div class="photo-frame">
+                    <img src="../assets/game-images/574344992_811342964982444_8307544848707883945_n.jpg" alt="Community">
+                    <div class="photo-label">The Designer Community</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="skills-section">
+            <h2>Join the Party</h2>
+            <div class="action-section">
+                <a href="https://aftergame.app/groups/tabletop-tuesdays-7229" class="action-button" target="_blank">
+                    Reserve Seat
+                </a>
+                <a href="https://forms.gle/cRo1bBdjbUf9HmZs6" class="action-button" target="_blank">
+                    Submit Game
+                </a>
+                <a href="https://www.meetup.com/sydney-tabletop-tuesdays/" class="action-button" target="_blank">
+                    View Schedule
+                </a>
+                <a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" class="action-button" target="_blank">
+                    Join Community
+                </a>
+            </div>
+        </div>
+
+        <div class="sheet-footer">
+            Campaign Master: Sydney Tabletop Association • Since 2019<br>
+            Headquarters: Sydney, Australia
+        </div>
+    </div>
+</body>
+</html>

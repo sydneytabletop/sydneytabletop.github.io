@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Tabletop Association - Rulebook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: #faf8f3;
+            color: #2d2520;
+            line-height: 1.8;
+        }
+
+        /* Rulebook container */
+        .rulebook {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: white;
+            box-shadow:
+                0 0 0 1px #d4cfc8,
+                0 8px 24px rgba(0,0,0,0.12);
+            border-radius: 2px;
+        }
+
+        /* Page styling */
+        .page {
+            padding: 4rem 3.5rem;
+            border-bottom: 1px solid #e8e4df;
+        }
+
+        .page:last-child {
+            border-bottom: none;
+        }
+
+        /* Header */
+        .page-header {
+            text-align: center;
+            padding-bottom: 2rem;
+            border-bottom: 3px double #2d2520;
+            margin-bottom: 2rem;
+        }
+
+        .logo-mark {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: #570210;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: #2d2520;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 600;
+        }
+
+        /* Section headers */
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #570210;
+            margin: 2.5rem 0 1.5rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #570210;
+        }
+
+        h2::before {
+            content: '§ ';
+            opacity: 0.5;
+        }
+
+        h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2d2520;
+            margin: 2rem 0 1rem 0;
+        }
+
+        /* Paragraphs */
+        p {
+            font-size: 1.15rem;
+            margin-bottom: 1.25rem;
+            text-align: justify;
+        }
+
+        /* Numbered lists (rules) */
+        .rule-list {
+            list-style: none;
+            counter-reset: rule-counter;
+            margin: 1.5rem 0;
+        }
+
+        .rule-list li {
+            counter-increment: rule-counter;
+            margin-bottom: 1.5rem;
+            padding-left: 3rem;
+            position: relative;
+        }
+
+        .rule-list li::before {
+            content: counter(rule-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2rem;
+            height: 2rem;
+            background: #570210;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .rule-list li strong {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: #570210;
+        }
+
+        /* Stat boxes */
+        .stats-table {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: #faf8f3;
+            border: 2px solid #e8e4df;
+            border-radius: 4px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            border-right: 1px solid #e8e4df;
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-value {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #570210;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #777;
+            font-weight: 600;
+        }
+
+        /* Callout boxes */
+        .callout {
+            background: #f8f6f1;
+            border-left: 4px solid #570210;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .callout-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #570210;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Image gallery */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .image-frame {
+            border: 2px solid #e8e4df;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 2px;
+        }
+
+        .image-frame img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-caption {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            text-align: center;
+            padding: 0.75rem 0 0 0;
+            color: #777;
+        }
+
+        /* Button links */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2.5rem 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #570210;
+            color: white;
+            border: 2px solid #570210;
+        }
+
+        .btn-primary:hover {
+            background: #7a0316;
+            border-color: #7a0316;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(87, 2, 16, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #570210;
+            border: 2px solid #570210;
+        }
+
+        .btn-secondary:hover {
+            background: #570210;
+            color: white;
+        }
+
+        /* Reference table */
+        .reference-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 1rem;
+        }
+
+        .reference-table th,
+        .reference-table td {
+            padding: 1rem;
+            border: 1px solid #e8e4df;
+            text-align: left;
+        }
+
+        .reference-table th {
+            font-family: 'Montserrat', sans-serif;
+            background: #570210;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.9rem;
+        }
+
+        .reference-table tr:nth-child(even) {
+            background: #faf8f3;
+        }
+
+        .reference-table a {
+            color: #570210;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px dotted #570210;
+        }
+
+        .reference-table a:hover {
+            border-bottom-style: solid;
+        }
+
+        /* Footer */
+        .page-footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #e8e4df;
+            margin-top: 3rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            .rulebook {
+                margin: 1rem;
+            }
+
+            .page {
+                padding: 2rem 1.5rem;
+            }
+
+            .stats-table {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-item {
+                border-right: none;
+                border-bottom: 1px solid #e8e4df;
+            }
+
+            .stat-item:last-child {
+                border-bottom: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="rulebook">
+        <div class="page">
+            <div class="page-header">
+                <div class="logo-mark">STA</div>
+                <h1>Sydney Tabletop Association</h1>
+                <p class="subtitle">Official Playtest Guide</p>
+            </div>
+
+            <h2>Overview</h2>
+            <p>
+                Sydney Tabletop Association is a community of game designers dedicated to the craft of creating
+                board games, card games, and tabletop RPGs. Every Tuesday night, we gather to playtest prototypes,
+                share feedback, and support each other's creative journeys from first sketch to published product.
+            </p>
+
+            <div class="callout">
+                <div class="callout-title">📅 Weekly Sessions</div>
+                <p>
+                    Join us every Tuesday evening for structured playtesting, design workshops, and community collaboration.
+                    All experience levels welcome — from first-time designers to published creators.
+                </p>
+            </div>
+
+            <div class="stats-table">
+                <div class="stat-item">
+                    <div class="stat-value">550+</div>
+                    <div class="stat-label">Designers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">6</div>
+                    <div class="stat-label">Years</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">10+</div>
+                    <div class="stat-label">Published</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page">
+            <h2>How to Participate</h2>
+
+            <ol class="rule-list">
+                <li>
+                    <strong>Reserve Your Spot</strong><br>
+                    Sign up through our Aftergame group or Meetup page to secure your table for the next session.
+                    Space is limited to ensure quality feedback for each designer.
+                </li>
+                <li>
+                    <strong>Prepare Your Prototype</strong><br>
+                    Bring your game in any state of development — napkin sketch, print-and-play cards, or polished
+                    components. Include rule summaries and any materials needed to play.
+                </li>
+                <li>
+                    <strong>Playtest at the Table</strong><br>
+                    Sit down with fellow designers and experienced playtesters who will engage with your game honestly
+                    and constructively. Observe how players interact with your mechanics.
+                </li>
+                <li>
+                    <strong>Gather Feedback</strong><br>
+                    Use our structured feedback forms to collect insights on rules clarity, game balance, player engagement,
+                    and component design. Take detailed notes on what works and what needs refinement.
+                </li>
+                <li>
+                    <strong>Iterate & Return</strong><br>
+                    Revise your prototype based on feedback, then return the following week with version 2.0.
+                    Iteration is the heart of great game design.
+                </li>
+            </ol>
+
+            <div class="callout">
+                <div class="callout-title">💡 Design Tip</div>
+                <p>
+                    The best playtests happen when you step back and observe rather than teach. Let players discover
+                    your game through the rules, and watch where they struggle or shine.
+                </p>
+            </div>
+        </div>
+
+        <div class="page">
+            <h2>Community Resources</h2>
+
+            <p>
+                Beyond our Tuesday sessions, Sydney Tabletop Association connects designers through multiple platforms
+                and provides access to national resources via our partnership with Tabletop Game Designers Australia (TGDA).
+            </p>
+
+            <h3>Visual Gallery</h3>
+            <div class="image-grid">
+                <div class="image-frame">
+                    <img src="../assets/game-images/514231781_10163052222767188_727660832430610921_n.jpg" alt="Playtest session">
+                    <div class="image-caption">Active playtest tables</div>
+                </div>
+                <div class="image-frame">
+                    <img src="../assets/game-images/514290366_10163052222787188_6091689680145717254_n.jpg" alt="Prototypes">
+                    <div class="image-caption">Games in development</div>
+                </div>
+                <div class="image-frame">
+                    <img src="../assets/game-images/514447119_10163052222782188_1763783488786872225_n.jpg" alt="Community">
+                    <div class="image-caption">Designer collaboration</div>
+                </div>
+            </div>
+
+            <h3>Connection Points</h3>
+            <table class="reference-table">
+                <thead>
+                    <tr>
+                        <th>Platform</th>
+                        <th>Purpose</th>
+                        <th>Link</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Meetup</strong></td>
+                        <td>RSVP for sessions and view schedule</td>
+                        <td><a href="https://www.meetup.com/sydney-tabletop-tuesdays/" target="_blank">Join Group</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Facebook</strong></td>
+                        <td>Daily discussions and design help</td>
+                        <td><a href="https://www.facebook.com/groups/sydneytabletoptuesdays/" target="_blank">Join Group</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Aftergame</strong></td>
+                        <td>Track your game development</td>
+                        <td><a href="https://aftergame.app/groups/tabletop-tuesdays-7229" target="_blank">Join Hub</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>TGDA</strong></td>
+                        <td>National designer network</td>
+                        <td><a href="https://tgda.org.au/" target="_blank">Explore</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="page">
+            <h2>Next Steps</h2>
+
+            <p>
+                Ready to bring your game idea to life? Whether you're sketching your first prototype or polishing
+                a game for publication, our community is here to support your journey.
+            </p>
+
+            <div class="action-buttons">
+                <a href="https://aftergame.app/groups/tabletop-tuesdays-7229" class="btn btn-primary" target="_blank">Reserve Your Seat</a>
+                <a href="https://forms.gle/cRo1bBdjbUf9HmZs6" class="btn btn-secondary" target="_blank">Submit a Game</a>
+            </div>
+
+            <div class="callout">
+                <div class="callout-title">🎲 First Time Here?</div>
+                <p>
+                    Don't worry if you don't have a complete game yet. Many designers start by observing playtests,
+                    providing feedback to others, and learning the design process. Everyone at our tables was once
+                    exactly where you are now.
+                </p>
+            </div>
+
+            <div class="page-footer">
+                &copy; 2025 Sydney Tabletop Association<br>
+                Established 2019 • Sydney, Australia
+            </div>
+        </div>
+    </div>
+</body>
+</html>
