@@ -365,10 +365,9 @@
 
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script type="text/javascript">
-        // Initialize EmailJS - YOU NEED TO REPLACE THESE WITH YOUR ACTUAL VALUES
-        // Sign up at https://www.emailjs.com/ and get your public key and service/template IDs
+        // Initialize EmailJS
         (function() {
-            emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your EmailJS public key
+            emailjs.init("jwebNi818fJtaoei8");
         })();
 
         document.getElementById('contact-form').addEventListener('submit', function(event) {
@@ -387,7 +386,7 @@
             submitBtn.textContent = 'Sending...';
 
             // Send email using EmailJS
-            emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', this)
+            emailjs.sendForm('service_m19m7gt', 'template_txqaqsg', this)
                 .then(function() {
                     successMsg.style.display = 'block';
                     document.getElementById('contact-form').reset();
