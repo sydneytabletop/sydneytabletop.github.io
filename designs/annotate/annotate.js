@@ -3693,7 +3693,8 @@
   var submitting = null, postController = null;
   function submitFeedback() {
     if (submitting) return submitting;
-    var payload = buildExportPayload();
+    // Changed for STA: send the comments on every design, not only the open one.
+    var payload = buildExportPayload(false, "site");
     var endpoint;
     try { endpoint = new URL(CFG.postUrl, location.href); } catch (e) {}
     if (!CFG.postUrl || !endpoint || !/^https?:$/.test(endpoint.protocol)) return Promise.reject(new Error("Configure an HTTP(S) postUrl first"));
