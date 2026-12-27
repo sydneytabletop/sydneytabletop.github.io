@@ -7,257 +7,508 @@
 <title>Website design options · Sydney Tabletop Association</title>
 <link rel="icon" href="../images/logo-sydney-tabletop-association.png">
 <style>
-:root{--ink:#23211f;--soft:#5f5a55;--paper:#eceae7;--line:#cbc7c1;--link:#1c4f8c}
+:root{--ink:#23211f;--soft:#5f5a55;--paper:#eceae7;--line:#cbc7c1;--link:#1c4f8c;--star:#a8480b}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
-header,main{max-width:1320px;margin:auto;padding:0 clamp(18px,4vw,48px)}
-header{padding-top:40px;padding-bottom:44px}
+header,main{max-width:1500px;margin:auto;padding:0 clamp(18px,4vw,48px)}
+header{padding-top:40px;padding-bottom:28px}
 header img{width:150px;height:auto;display:block;margin-bottom:28px}
 h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 12px;font-weight:600}
 header p{max-width:62ch;margin:0 0 10px;color:var(--soft)}
-ul{list-style:none;margin:0;padding:0 0 120px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:52px 44px}
-.pics{display:block;position:relative;padding:0 9% 26px 0}
-.pics img{display:block;height:auto;background:#fff;box-shadow:0 1px 2px #0003,0 8px 22px #0002}
-.desk{width:100%;border-radius:4px}
-.pics .phone{position:absolute;right:0;bottom:0;width:23%;border-radius:8px;border:3px solid #fff}
-h2{font-size:21px;line-height:1.3;margin:14px 0 4px;font-weight:600}
-h2 span{color:var(--soft);font-weight:400;margin-right:4px}
-li p{margin:0;max-width:56ch}
-li .go{margin-top:8px;display:flex;gap:6px 24px;flex-wrap:wrap;align-items:center}
-label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
-input{width:20px;height:20px;margin:0;accent-color:var(--link)}
 a{color:var(--link);text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--link);outline-offset:3px}
-#picks{position:fixed;inset:auto 0 0;background:var(--ink);color:#fff;padding:12px clamp(18px,4vw,48px);display:flex;gap:8px 20px;align-items:center;justify-content:center;flex-wrap:wrap}
-#picks[hidden]{display:none}
-#picks p{margin:0}
-button{font:inherit;font-weight:600;color:var(--ink);background:#fff;border:0;border-radius:4px;padding:8px 16px;min-height:44px;cursor:pointer}
-#picks button:focus-visible{outline-color:#fff}
+.icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.toolbar,.filters,.devices,.devices button,.filters button,nav,nav button,nav a,.switcher,.star{display:flex;align-items:center}
+.toolbar{position:sticky;top:0;z-index:2;justify-content:space-between;gap:16px;margin:0 -8px 28px;padding:8px;background:var(--paper);border-bottom:1px solid var(--line)}
+.filters{gap:24px}
+.filters button{min-height:44px;gap:8px;font-weight:600;color:var(--soft);border-block:2px solid transparent}
+.filters button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.filters span{font-size:13px;line-height:20px;border-radius:6px;padding:0 6px;background:#dad7d2;font-variant-numeric:tabular-nums}
+.filters [aria-pressed=true] span{background:var(--ink);color:#fff}
+.filters #copy{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.devices{padding:3px;border-radius:10px;background:#dad7d2;gap:2px}
+.devices button{justify-content:center;gap:8px;min-height:38px;padding:0 14px;border-radius:7px;font-size:15px;font-weight:600;color:var(--soft)}
+.devices [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0002}
+
+ul{list-style:none;margin:0;padding:0 0 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:48px 40px}
+.mobile ul{grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - 8px),250px),1fr));gap:40px clamp(16px,2.4vw,36px)}
+li{position:relative}
+.shot{display:block;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 1px 2px #0003,0 8px 22px #0002}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top}
+.mobile .shot img{aspect-ratio:390/844}
+h2{font-size:21px;line-height:1.3;margin:0;font-weight:600}
+h2 span{color:var(--soft);font-weight:400;margin-right:4px}
+li p{margin:0;max-width:56ch}
+li .more{margin-top:8px}
+.star{justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid #a9a49d;flex:none}
+.star:hover{border-color:var(--star);color:var(--star)}
+.star[aria-pressed=true]{border-color:#e3a87e;background:#ffe9d6;color:var(--star)}
+.star[aria-pressed=true] svg{fill:currentColor}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 4px}
+#empty{padding:80px 0 160px;text-align:center}
+#empty button{color:var(--link);text-decoration:underline;text-underline-offset:3px;min-height:44px}
+
+dialog{margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;color:var(--ink);background:var(--paper)}
+dialog[open]{display:flex;flex-direction:column}
+html:has(dialog[open]){overflow:hidden}
+nav{gap:14px;padding:8px 1.8%;font-size:15px;font-weight:600;border-bottom:1px solid var(--line)}
+nav button,nav a{justify-content:center;gap:8px;min-width:44px;min-height:44px;color:inherit;text-decoration:none}
+nav>button:hover,nav a:hover,.switcher button:hover{color:var(--link)}
+nav .devices button{min-height:36px}
+.switcher{margin:0 auto;gap:8px}
+#name{min-width:210px;text-align:center;font-size:17px;line-height:1.2}
+#name b{font-weight:400;color:var(--soft);margin-right:8px}
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#d5d2cd}
+iframe{width:100%;height:100%;border:0;background:#fff}
+.mobile iframe{width:min(390px,100%);height:min(844px,100%);box-shadow:0 4px 20px #0003}
+@media(max-width:1000px){nav .devices button span,nav a span{display:none}nav{gap:8px}#name{min-width:160px}}
+@media(max-width:690px){
+nav .devices,nav>button span{display:none}
+nav{gap:0;padding:4px 6px}
+.switcher{gap:0}
+#name{min-width:96px;max-width:130px;font-size:15px}
+#name b{display:block;margin:0;font-size:13px}
+nav .star{border-color:transparent}
+.toolbar{gap:8px}
+.toolbar .devices button{padding:0 11px}
+.toolbar .devices button span{display:none}
+.filters{gap:14px;font-size:15px}
+.mobile h2{font-size:17px}
+.mobile li p{font-size:15px}
+}
+@media(max-width:370px){.filters{gap:10px}.filters button span{display:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="1.5" width="14" height="21" rx="2.5"/><path d="M11 19h2"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6.55 7.25 1-5.25 5.1L18.25 22 12 18.45 5.75 22 7 14.65 1.75 9.55l7.25-1Z"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+</svg>
 <header>
 <img src="shared/logo/star-logo-dark.png" alt="Sydney Tabletop Association">
 <h1>Thirty options for our new website</h1>
-<p>Each one is a working page. Open it and scroll through, on a computer or a phone.</p>
-<p>Tick your favourites, then copy the list and send it to whoever shared this page with you. Tell us what you liked and what put you off.</p>
+<p>Open a design to scroll through the whole page, see it at desktop or mobile size, and step to the next one.</p>
+<p>Star the ones you like to build a shortlist. Then copy the list and send it to whoever shared this page with you, and tell us what you liked and what put you off.</p>
 <p>These are design mockups. Some details are placeholders, and the message and mailing list forms don’t send anything.</p>
 </header>
 <main>
+<div class="toolbar">
+<div class="filters" role="group" aria-label="Show designs">
+<button type="button" id="all" aria-pressed="true">All <span>30</span></button>
+<button type="button" id="saved" aria-pressed="false">Shortlist <span id="count">0</span></button>
+<button type="button" id="copy" hidden>Copy list</button>
+</div>
+<div class="devices" role="group" aria-label="Preview size">
+<button type="button" data-size="desktop" aria-label="Desktop" title="Desktop" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#monitor"/></svg><span>Desktop</span></button>
+<button type="button" data-size="mobile" aria-label="Mobile" title="Mobile" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>Mobile</span></button>
+</div>
+</div>
 <ul>
 <li id="d01" data-n="01" data-title="Bill posters">
-<a class="pics" href="01-bill-posters/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/01-bill-posters-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/01-bill-posters-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="01-bill-posters/" tabindex="-1" aria-hidden="true"><img src="previews/01-bill-posters-desktop.jpg" data-desktop="previews/01-bill-posters-desktop.jpg" data-mobile="previews/01-bill-posters-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>01</span> <a href="01-bill-posters/">Bill posters</a></h2>
+<button type="button" class="star" aria-label="Shortlist Bill posters" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>A street wall of torn, overlapping gig posters. The loudest of the set.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="01-bill-posters/resources.html">Other groups page<span class="vh"> for Bill posters</span></a></p>
+<p class="more"><a href="01-bill-posters/resources.html">Other groups page<span class="vh"> for Bill posters</span></a></p>
 </li>
 <li id="d02" data-n="02" data-title="Next departure">
-<a class="pics" href="02-next-departure/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/02-next-departure-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/02-next-departure-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="02-next-departure/" tabindex="-1" aria-hidden="true"><img src="previews/02-next-departure-desktop.jpg" data-desktop="previews/02-next-departure-desktop.jpg" data-mobile="previews/02-next-departure-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>02</span> <a href="02-next-departure/">Next departure</a></h2>
+<button type="button" class="star" aria-label="Shortlist Next departure" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>Station signs and a departures board. Each event is a service you can catch.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="02-next-departure/resources.html">Other groups page<span class="vh"> for Next departure</span></a></p>
+<p class="more"><a href="02-next-departure/resources.html">Other groups page<span class="vh"> for Next departure</span></a></p>
 </li>
 <li id="d03" data-n="03" data-title="Real table">
-<a class="pics" href="03-real-table/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/03-real-table-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/03-real-table-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="03-real-table/" tabindex="-1" aria-hidden="true"><img src="previews/03-real-table-desktop.jpg" data-desktop="previews/03-real-table-desktop.jpg" data-mobile="previews/03-real-table-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>03</span> <a href="03-real-table/">Real table</a></h2>
+<button type="button" class="star" aria-label="Shortlist Real table" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>A quiet photo essay that follows one evening, using your own photos.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="03-real-table/resources.html">Other groups page<span class="vh"> for Real table</span></a></p>
+<p class="more"><a href="03-real-table/resources.html">Other groups page<span class="vh"> for Real table</span></a></p>
 </li>
 <li id="d04" data-n="04" data-title="Version 0.7">
-<a class="pics" href="04-version-0-7/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/04-version-0-7-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/04-version-0-7-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="04-version-0-7/" tabindex="-1" aria-hidden="true"><img src="previews/04-version-0-7-desktop.jpg" data-desktop="previews/04-version-0-7-desktop.jpg" data-mobile="previews/04-version-0-7-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>04</span> <a href="04-version-0-7/">Version 0.7</a></h2>
+<button type="button" class="star" aria-label="Shortlist Version 0.7" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>The website is a prototype too, with crossings-out, tape and notes. Slide between versions.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="04-version-0-7/resources.html">Other groups page<span class="vh"> for Version 0.7</span></a></p>
+<p class="more"><a href="04-version-0-7/resources.html">Other groups page<span class="vh"> for Version 0.7</span></a></p>
 </li>
 <li id="d05" data-n="05" data-title="Field guide">
-<a class="pics" href="05-field-guide/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/05-field-guide-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/05-field-guide-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="05-field-guide/" tabindex="-1" aria-hidden="true"><img src="previews/05-field-guide-desktop.jpg" data-desktop="previews/05-field-guide-desktop.jpg" data-mobile="previews/05-field-guide-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>05</span> <a href="05-field-guide/">Field guide</a></h2>
+<button type="button" class="star" aria-label="Shortlist Field guide" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>An illustrated Australian field guide, with a magpie, an ibis and a banksia full of dice.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="05-field-guide/resources.html">Other groups page<span class="vh"> for Field guide</span></a></p>
+<p class="more"><a href="05-field-guide/resources.html">Other groups page<span class="vh"> for Field guide</span></a></p>
 </li>
 <li id="d06" data-n="06" data-title="Harbour poster">
-<a class="pics" href="06-harbour-poster/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/06-harbour-poster-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/06-harbour-poster-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="06-harbour-poster/" tabindex="-1" aria-hidden="true"><img src="previews/06-harbour-poster-desktop.jpg" data-desktop="previews/06-harbour-poster-desktop.jpg" data-mobile="previews/06-harbour-poster-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>06</span> <a href="06-harbour-poster/">Harbour poster</a></h2>
+<button type="button" class="star" aria-label="Shortlist Harbour poster" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>A sunny mid-century travel poster of Sydney, built from game pieces.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="06-harbour-poster/resources.html">Other groups page<span class="vh"> for Harbour poster</span></a></p>
+<p class="more"><a href="06-harbour-poster/resources.html">Other groups page<span class="vh"> for Harbour poster</span></a></p>
 </li>
 <li id="d07" data-n="07" data-title="Corner takeaway">
-<a class="pics" href="07-corner-takeaway/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/07-corner-takeaway-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/07-corner-takeaway-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="07-corner-takeaway/" tabindex="-1" aria-hidden="true"><img src="previews/07-corner-takeaway-desktop.jpg" data-desktop="previews/07-corner-takeaway-desktop.jpg" data-mobile="previews/07-corner-takeaway-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>07</span> <a href="07-corner-takeaway/">Corner takeaway</a></h2>
+<button type="button" class="star" aria-label="Shortlist Corner takeaway" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>A hand-painted takeaway shop. Pick what you’re bringing from the menu, even if it’s just you.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="07-corner-takeaway/resources.html">Other groups page<span class="vh"> for Corner takeaway</span></a></p>
+<p class="more"><a href="07-corner-takeaway/resources.html">Other groups page<span class="vh"> for Corner takeaway</span></a></p>
 </li>
 <li id="d08" data-n="08" data-title="Season programme">
-<a class="pics" href="08-season-programme/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/08-season-programme-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/08-season-programme-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="08-season-programme/" tabindex="-1" aria-hidden="true"><img src="previews/08-season-programme-desktop.jpg" data-desktop="previews/08-season-programme-desktop.jpg" data-mobile="previews/08-season-programme-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>08</span> <a href="08-season-programme/">Season programme</a></h2>
+<button type="button" class="star" aria-label="Shortlist Season programme" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>An arts-festival programme in pink and green, set in enormous type.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="08-season-programme/resources.html">Other groups page<span class="vh"> for Season programme</span></a></p>
+<p class="more"><a href="08-season-programme/resources.html">Other groups page<span class="vh"> for Season programme</span></a></p>
 </li>
 <li id="d09" data-n="09" data-title="Wooden pieces">
-<a class="pics" href="09-wooden-pieces/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/09-wooden-pieces-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/09-wooden-pieces-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="09-wooden-pieces/" tabindex="-1" aria-hidden="true"><img src="previews/09-wooden-pieces-desktop.jpg" data-desktop="previews/09-wooden-pieces-desktop.jpg" data-mobile="previews/09-wooden-pieces-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>09</span> <a href="09-wooden-pieces/">Wooden pieces</a></h2>
+<button type="button" class="star" aria-label="Shortlist Wooden pieces" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>Chunky wooden toys you can knock over and put back.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="09-wooden-pieces/resources.html">Other groups page<span class="vh"> for Wooden pieces</span></a></p>
+<p class="more"><a href="09-wooden-pieces/resources.html">Other groups page<span class="vh"> for Wooden pieces</span></a></p>
 </li>
 <li id="d10" data-n="10" data-title="First night">
-<a class="pics" href="10-first-night-comic/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/10-first-night-comic-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/10-first-night-comic-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="10-first-night-comic/" tabindex="-1" aria-hidden="true"><img src="previews/10-first-night-comic-desktop.jpg" data-desktop="previews/10-first-night-comic-desktop.jpg" data-mobile="previews/10-first-night-comic-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>10</span> <a href="10-first-night-comic/">First night</a></h2>
+<button type="button" class="star" aria-label="Shortlist First night" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>A comic about Peg, a nervous pawn, going to a first playtest. You choose whether Peg has a game.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="10-first-night-comic/resources.html">Other groups page<span class="vh"> for First night</span></a></p>
+<p class="more"><a href="10-first-night-comic/resources.html">Other groups page<span class="vh"> for First night</span></a></p>
 </li>
 <li id="d11" data-n="11" data-title="Court cards">
-<a class="pics" href="11-court-cards/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/11-court-cards-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/11-court-cards-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="11-court-cards/" tabindex="-1" aria-hidden="true"><img src="previews/11-court-cards-desktop.jpg" data-desktop="previews/11-court-cards-desktop.jpg" data-mobile="previews/11-court-cards-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>11</span> <a href="11-court-cards/">Court cards</a></h2>
+<button type="button" class="star" aria-label="Shortlist Court cards" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>A full deck drawn for STA, with suits for playing, making, showing and hosting.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="11-court-cards/resources.html">Other groups page<span class="vh"> for Court cards</span></a></p>
+<p class="more"><a href="11-court-cards/resources.html">Other groups page<span class="vh"> for Court cards</span></a></p>
 </li>
 <li id="d12" data-n="12" data-title="Blue map module">
-<a class="pics" href="12-blue-map-module/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/12-blue-map-module-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/12-blue-map-module-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="12-blue-map-module/" tabindex="-1" aria-hidden="true"><img src="previews/12-blue-map-module-desktop.jpg" data-desktop="previews/12-blue-map-module-desktop.jpg" data-mobile="previews/12-blue-map-module-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>12</span> <a href="12-blue-map-module/">Blue map module</a></h2>
+<button type="button" class="star" aria-label="Shortlist Blue map module" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>A 1980s roleplaying adventure. Each room on the map is a section of the site.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="12-blue-map-module/resources.html">Other groups page<span class="vh"> for Blue map module</span></a></p>
+<p class="more"><a href="12-blue-map-module/resources.html">Other groups page<span class="vh"> for Blue map module</span></a></p>
 </li>
 <li id="d13" data-n="13" data-title="Booster pack">
-<a class="pics" href="13-booster-pack/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/13-booster-pack-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/13-booster-pack-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="13-booster-pack/" tabindex="-1" aria-hidden="true"><img src="previews/13-booster-pack-desktop.jpg" data-desktop="previews/13-booster-pack-desktop.jpg" data-mobile="previews/13-booster-pack-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>13</span> <a href="13-booster-pack/">Booster pack</a></h2>
+<button type="button" class="star" aria-label="Shortlist Booster pack" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>Tear open a foil pack, then flip through a collector’s binder of cards.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="13-booster-pack/resources.html">Other groups page<span class="vh"> for Booster pack</span></a></p>
+<p class="more"><a href="13-booster-pack/resources.html">Other groups page<span class="vh"> for Booster pack</span></a></p>
 </li>
 <li id="d14" data-n="14" data-title="Hex and counter">
-<a class="pics" href="14-hex-and-counter/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/14-hex-and-counter-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/14-hex-and-counter-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="14-hex-and-counter/" tabindex="-1" aria-hidden="true"><img src="previews/14-hex-and-counter-desktop.jpg" data-desktop="previews/14-hex-and-counter-desktop.jpg" data-mobile="previews/14-hex-and-counter-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>14</span> <a href="14-hex-and-counter/">Hex and counter</a></h2>
+<button type="button" class="star" aria-label="Shortlist Hex and counter" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>A 1970s map-and-counter game of inner Sydney, with a deadpan rulebook.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="14-hex-and-counter/resources.html">Other groups page<span class="vh"> for Hex and counter</span></a></p>
+<p class="more"><a href="14-hex-and-counter/resources.html">Other groups page<span class="vh"> for Hex and counter</span></a></p>
 </li>
 <li id="d15" data-n="15" data-title="Painted minis">
-<a class="pics" href="15-painted-minis/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/15-painted-minis-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/15-painted-minis-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="15-painted-minis/" tabindex="-1" aria-hidden="true"><img src="previews/15-painted-minis-desktop.jpg" data-desktop="previews/15-painted-minis-desktop.jpg" data-mobile="previews/15-painted-minis-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>15</span> <a href="15-painted-minis/">Painted minis</a></h2>
+<button type="button" class="star" aria-label="Shortlist Painted minis" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>A model street that starts in grey primer and gets painted as you scroll.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="15-painted-minis/resources.html">Other groups page<span class="vh"> for Painted minis</span></a></p>
+<p class="more"><a href="15-painted-minis/resources.html">Other groups page<span class="vh"> for Painted minis</span></a></p>
 </li>
 <li id="d16" data-n="16" data-title="Snakes and ladders">
-<a class="pics" href="16-snakes-and-ladders/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/16-snakes-and-ladders-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/16-snakes-and-ladders-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="16-snakes-and-ladders/" tabindex="-1" aria-hidden="true"><img src="previews/16-snakes-and-ladders-desktop.jpg" data-desktop="previews/16-snakes-and-ladders-desktop.jpg" data-mobile="previews/16-snakes-and-ladders-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>16</span> <a href="16-snakes-and-ladders/">Snakes and ladders</a></h2>
+<button type="button" class="star" aria-label="Shortlist Snakes and ladders" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>A 48-square family board game about how a game gets made. Spin and play it.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="16-snakes-and-ladders/resources.html">Other groups page<span class="vh"> for Snakes and ladders</span></a></p>
+<p class="more"><a href="16-snakes-and-ladders/resources.html">Other groups page<span class="vh"> for Snakes and ladders</span></a></p>
 </li>
 <li id="d17" data-n="17" data-title="Old games">
-<a class="pics" href="17-old-games/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/17-old-games-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/17-old-games-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="17-old-games/" tabindex="-1" aria-hidden="true"><img src="previews/17-old-games-desktop.jpg" data-desktop="previews/17-old-games-desktop.jpg" data-mobile="previews/17-old-games-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>17</span> <a href="17-old-games/">Old games</a></h2>
+<button type="button" class="star" aria-label="Shortlist Old games" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>Traditional games from around the world, each starting as somebody’s rough idea.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="17-old-games/resources.html">Other groups page<span class="vh"> for Old games</span></a></p>
+<p class="more"><a href="17-old-games/resources.html">Other groups page<span class="vh"> for Old games</span></a></p>
 </li>
 <li id="d18" data-n="18" data-title="Game shelf">
-<a class="pics" href="18-game-shelf/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/18-game-shelf-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/18-game-shelf-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="18-game-shelf/" tabindex="-1" aria-hidden="true"><img src="previews/18-game-shelf-desktop.jpg" data-desktop="previews/18-game-shelf-desktop.jpg" data-mobile="previews/18-game-shelf-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>18</span> <a href="18-game-shelf/">Game shelf</a></h2>
+<button type="button" class="star" aria-label="Shortlist Game shelf" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>A shelf of invented game boxes. Each one opens into a section of the site.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="18-game-shelf/resources.html">Other groups page<span class="vh"> for Game shelf</span></a></p>
+<p class="more"><a href="18-game-shelf/resources.html">Other groups page<span class="vh"> for Game shelf</span></a></p>
 </li>
 <li id="d19" data-n="19" data-title="Games day">
-<a class="pics" href="19-games-day/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/19-games-day-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/19-games-day-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="19-games-day/" tabindex="-1" aria-hidden="true"><img src="previews/19-games-day-desktop.jpg" data-desktop="previews/19-games-day-desktop.jpg" data-mobile="previews/19-games-day-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>19</span> <a href="19-games-day/">Games day</a></h2>
+<button type="button" class="star" aria-label="Shortlist Games day" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>A busy illustrated room where every table is a different game and one yellow chair is free.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="19-games-day/resources.html">Other groups page<span class="vh"> for Games day</span></a></p>
+<p class="more"><a href="19-games-day/resources.html">Other groups page<span class="vh"> for Games day</span></a></p>
 </li>
 <li id="d20" data-n="20" data-title="Changing board">
-<a class="pics" href="20-changing-board/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/20-changing-board-desktop.jpg" width="1000" height="625" alt="" loading="lazy"><img class="phone" src="previews/20-changing-board-mobile.jpg" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="20-changing-board/" tabindex="-1" aria-hidden="true"><img src="previews/20-changing-board-desktop.jpg" data-desktop="previews/20-changing-board-desktop.jpg" data-mobile="previews/20-changing-board-mobile.jpg" width="1000" height="625" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>20</span> <a href="20-changing-board/">Changing board</a></h2>
+<button type="button" class="star" aria-label="Shortlist Changing board" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>One board that keeps turning into a different game as you scroll.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="20-changing-board/resources.html">Other groups page<span class="vh"> for Changing board</span></a></p>
+<p class="more"><a href="20-changing-board/resources.html">Other groups page<span class="vh"> for Changing board</span></a></p>
 </li>
 <li id="d21" data-n="21" data-title="The long table">
-<a class="pics" href="21-the-long-table/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/21-the-long-table-desktop.webp" width="1440" height="900" alt="" loading="lazy"><img class="phone" src="previews/21-the-long-table-mobile.webp" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="21-the-long-table/" tabindex="-1" aria-hidden="true"><img src="previews/21-the-long-table-desktop.webp" data-desktop="previews/21-the-long-table-desktop.webp" data-mobile="previews/21-the-long-table-mobile.webp" width="1440" height="900" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>21</span> <a href="21-the-long-table/">The long table</a></h2>
+<button type="button" class="star" aria-label="Shortlist The long table" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>Full-width photos of real STA nights, with your existing logo and the next date right underneath.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="guide/index.html?from=21-the-long-table">Other groups page<span class="vh"> for The long table</span></a></p>
+<p class="more"><a href="guide/index.html?from=21-the-long-table">Other groups page<span class="vh"> for The long table</span></a></p>
 </li>
 <li id="d22" data-n="22" data-title="Harbour trail">
-<a class="pics" href="22-harbour-trail/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/22-harbour-trail-desktop.webp" width="1440" height="900" alt="" loading="lazy"><img class="phone" src="previews/22-harbour-trail-mobile.webp" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="22-harbour-trail/" tabindex="-1" aria-hidden="true"><img src="previews/22-harbour-trail-desktop.webp" data-desktop="previews/22-harbour-trail-desktop.webp" data-mobile="previews/22-harbour-trail-mobile.webp" width="1440" height="900" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>22</span> <a href="22-harbour-trail/">Harbour trail</a></h2>
+<button type="button" class="star" aria-label="Shortlist Harbour trail" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>Sydney Harbour drawn as a bright, winding board game.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="guide/index.html?from=22-harbour-trail">Other groups page<span class="vh"> for Harbour trail</span></a></p>
+<p class="more"><a href="guide/index.html?from=22-harbour-trail">Other groups page<span class="vh"> for Harbour trail</span></a></p>
 </li>
 <li id="d23" data-n="23" data-title="House of cards">
-<a class="pics" href="23-house-of-cards/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/23-house-of-cards-desktop.webp" width="1440" height="900" alt="" loading="lazy"><img class="phone" src="previews/23-house-of-cards-mobile.webp" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="23-house-of-cards/" tabindex="-1" aria-hidden="true"><img src="previews/23-house-of-cards-desktop.webp" data-desktop="previews/23-house-of-cards-desktop.webp" data-mobile="previews/23-house-of-cards-mobile.webp" width="1440" height="900" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>23</span> <a href="23-house-of-cards/">House of cards</a></h2>
+<button type="button" class="star" aria-label="Shortlist House of cards" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>Playing cards with local birds as the court. Shuffle the hand to see more.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="guide/index.html?from=23-house-of-cards">Other groups page<span class="vh"> for House of cards</span></a></p>
+<p class="more"><a href="guide/index.html?from=23-house-of-cards">Other groups page<span class="vh"> for House of cards</span></a></p>
 </li>
 <li id="d24" data-n="24" data-title="Proof in pencil">
-<a class="pics" href="24-proof-in-pencil/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/24-proof-in-pencil-desktop.webp" width="1440" height="900" alt="" loading="lazy"><img class="phone" src="previews/24-proof-in-pencil-mobile.webp" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="24-proof-in-pencil/" tabindex="-1" aria-hidden="true"><img src="previews/24-proof-in-pencil-desktop.webp" data-desktop="previews/24-proof-in-pencil-desktop.webp" data-mobile="previews/24-proof-in-pencil-mobile.webp" width="1440" height="900" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>24</span> <a href="24-proof-in-pencil/">Proof in pencil</a></h2>
+<button type="button" class="star" aria-label="Shortlist Proof in pencil" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>A prototype scrapbook of graph paper, tape, snapshots and bold headlines.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="guide/index.html?from=24-proof-in-pencil">Other groups page<span class="vh"> for Proof in pencil</span></a></p>
+<p class="more"><a href="guide/index.html?from=24-proof-in-pencil">Other groups page<span class="vh"> for Proof in pencil</span></a></p>
 </li>
 <li id="d25" data-n="25" data-title="The playbill">
-<a class="pics" href="25-the-playbill/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/25-the-playbill-desktop.webp" width="1440" height="900" alt="" loading="lazy"><img class="phone" src="previews/25-the-playbill-mobile.webp" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="25-the-playbill/" tabindex="-1" aria-hidden="true"><img src="previews/25-the-playbill-desktop.webp" data-desktop="previews/25-the-playbill-desktop.webp" data-mobile="previews/25-the-playbill-mobile.webp" width="1440" height="900" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>25</span> <a href="25-the-playbill/">The playbill</a></h2>
+<button type="button" class="star" aria-label="Shortlist The playbill" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>The home page as a big orange poster for the next event.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="guide/index.html?from=25-the-playbill">Other groups page<span class="vh"> for The playbill</span></a></p>
+<p class="more"><a href="guide/index.html?from=25-the-playbill">Other groups page<span class="vh"> for The playbill</span></a></p>
 </li>
 <li id="d26" data-n="26" data-title="The quest">
-<a class="pics" href="26-the-quest/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/26-the-quest-desktop.webp" width="1440" height="900" alt="" loading="lazy"><img class="phone" src="previews/26-the-quest-mobile.webp" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="26-the-quest/" tabindex="-1" aria-hidden="true"><img src="previews/26-the-quest-desktop.webp" data-desktop="previews/26-the-quest-desktop.webp" data-mobile="previews/26-the-quest-mobile.webp" width="1440" height="900" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>26</span> <a href="26-the-quest/">The quest</a></h2>
+<button type="button" class="star" aria-label="Shortlist The quest" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>A night-sky fantasy campaign with a glowing d20, aimed at roleplayers.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="guide/index.html?from=26-the-quest">Other groups page<span class="vh"> for The quest</span></a></p>
+<p class="more"><a href="guide/index.html?from=26-the-quest">Other groups page<span class="vh"> for The quest</span></a></p>
 </li>
 <li id="d27" data-n="27" data-title="Sunday supplement">
-<a class="pics" href="27-sunday-supplement/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/27-sunday-supplement-desktop.webp" width="1440" height="900" alt="" loading="lazy"><img class="phone" src="previews/27-sunday-supplement-mobile.webp" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="27-sunday-supplement/" tabindex="-1" aria-hidden="true"><img src="previews/27-sunday-supplement-desktop.webp" data-desktop="previews/27-sunday-supplement-desktop.webp" data-mobile="previews/27-sunday-supplement-mobile.webp" width="1440" height="900" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>27</span> <a href="27-sunday-supplement/">Sunday supplement</a></h2>
+<button type="button" class="star" aria-label="Shortlist Sunday supplement" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>A calm, green-and-cream magazine that puts people and process first.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="guide/index.html?from=27-sunday-supplement">Other groups page<span class="vh"> for Sunday supplement</span></a></p>
+<p class="more"><a href="guide/index.html?from=27-sunday-supplement">Other groups page<span class="vh"> for Sunday supplement</span></a></p>
 </li>
 <li id="d28" data-n="28" data-title="Token club">
-<a class="pics" href="28-token-club/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/28-token-club-desktop.webp" width="1440" height="900" alt="" loading="lazy"><img class="phone" src="previews/28-token-club-mobile.webp" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="28-token-club/" tabindex="-1" aria-hidden="true"><img src="previews/28-token-club-desktop.webp" data-desktop="previews/28-token-club-desktop.webp" data-mobile="previews/28-token-club-mobile.webp" width="1440" height="900" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>28</span> <a href="28-token-club/">Token club</a></h2>
+<button type="button" class="star" aria-label="Shortlist Token club" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>Two cartoon game pieces invite you in. Bright, silly and friendly.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="guide/index.html?from=28-token-club">Other groups page<span class="vh"> for Token club</span></a></p>
+<p class="more"><a href="guide/index.html?from=28-token-club">Other groups page<span class="vh"> for Token club</span></a></p>
 </li>
 <li id="d29" data-n="29" data-title="Off the shelf">
-<a class="pics" href="29-off-the-shelf/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/29-off-the-shelf-desktop.webp" width="1440" height="900" alt="" loading="lazy"><img class="phone" src="previews/29-off-the-shelf-mobile.webp" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="29-off-the-shelf/" tabindex="-1" aria-hidden="true"><img src="previews/29-off-the-shelf-desktop.webp" data-desktop="previews/29-off-the-shelf-desktop.webp" data-mobile="previews/29-off-the-shelf-mobile.webp" width="1440" height="900" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>29</span> <a href="29-off-the-shelf/">Off the shelf</a></h2>
+<button type="button" class="star" aria-label="Shortlist Off the shelf" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>STA’s activities as a stack of board game boxes.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="guide/index.html?from=29-off-the-shelf">Other groups page<span class="vh"> for Off the shelf</span></a></p>
+<p class="more"><a href="guide/index.html?from=29-off-the-shelf">Other groups page<span class="vh"> for Off the shelf</span></a></p>
 </li>
 <li id="d30" data-n="30" data-title="The local">
-<a class="pics" href="30-the-local/" tabindex="-1" aria-hidden="true"><img class="desk" src="previews/30-the-local-desktop.webp" width="1440" height="900" alt="" loading="lazy"><img class="phone" src="previews/30-the-local-mobile.webp" width="390" height="844" alt="" loading="lazy"></a>
+<a class="shot" href="30-the-local/" tabindex="-1" aria-hidden="true"><img src="previews/30-the-local-desktop.webp" data-desktop="previews/30-the-local-desktop.webp" data-mobile="previews/30-the-local-mobile.webp" width="1440" height="900" alt="" loading="lazy"></a>
+<div class="card-foot">
 <h2><span>30</span> <a href="30-the-local/">The local</a></h2>
+<button type="button" class="star" aria-label="Shortlist The local" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+</div>
 <p>Sydney transport signs, with a filterable timetable of dates up front.</p>
-<p class="go"><label><input type="checkbox"> Favourite</label><a href="guide/index.html?from=30-the-local">Other groups page<span class="vh"> for The local</span></a></p>
+<p class="more"><a href="guide/index.html?from=30-the-local">Other groups page<span class="vh"> for The local</span></a></p>
 </li>
 </ul>
+<div id="empty" hidden>Star a design to add it to your shortlist.<br><button type="button">See all designs</button></div>
 </main>
-<div id="picks" role="region" aria-label="Your favourites" hidden><p></p><button type="button">Copy list</button></div>
+<dialog aria-label="Design preview">
+<nav aria-label="Preview controls">
+<button type="button" id="close" aria-label="Back to all designs" title="Back to all designs"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg><span>All designs</span></button>
+<div class="switcher">
+<button type="button" id="prev" aria-label="Previous design" title="Previous design"><svg class="icon" aria-hidden="true"><use href="#back"/></svg></button>
+<div id="name" aria-live="polite"></div>
+<button type="button" id="following" aria-label="Next design" title="Next design"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+</div>
+<div class="devices" role="group" aria-label="Preview size">
+<button type="button" data-size="desktop" aria-label="Desktop" title="Desktop" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#monitor"/></svg><span>Desktop</span></button>
+<button type="button" data-size="mobile" aria-label="Mobile" title="Mobile" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>Mobile</span></button>
+</div>
+<button type="button" class="star" aria-label="Shortlist this design" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button>
+<a id="direct" target="_blank" rel="noopener" aria-label="Open full page in a new tab" title="Open full page in a new tab"><span>Open page</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+</nav>
+<div class="stage"></div>
+</dialog>
 <script>
+const $ = selector => document.querySelector(selector)
+const cards = [...document.querySelectorAll('li')]
+const dialog = $('dialog')
 const key = 'sta-design-favourites'
-const items = [...document.querySelectorAll('li')]
-const bar = document.querySelector('#picks')
-const button = bar.querySelector('button')
-let saved = []
-try { saved = JSON.parse(localStorage.getItem(key)) || [] } catch {}
-const picked = () => items.filter(li => li.querySelector('input').checked)
+const saved = new Set()
+let shortlist = false
+let active
+try { for (const n of JSON.parse(localStorage.getItem(key)) || []) saved.add(n) } catch {}
+
 function paint() {
-  const list = picked()
-  bar.hidden = !list.length
-  bar.querySelector('p').textContent = 'Favourites: ' + list.map(li => li.dataset.n).join(', ')
-  button.textContent = 'Copy list'
+  for (const card of cards) {
+    const picked = saved.has(card.dataset.n)
+    card.querySelector('.star').setAttribute('aria-pressed', picked)
+    card.hidden = shortlist && !picked
+  }
+  $('#count').textContent = saved.size
+  $('#all').setAttribute('aria-pressed', !shortlist)
+  $('#saved').setAttribute('aria-pressed', shortlist)
+  $('#copy').hidden = !saved.size
+  $('#copy').textContent = 'Copy list'
+  $('#empty').hidden = !shortlist || saved.size > 0
+  if (active) $('dialog .star').setAttribute('aria-pressed', saved.has(active.dataset.n))
 }
-for (const li of items) {
-  const box = li.querySelector('input')
-  box.checked = saved.includes(li.dataset.n)
-  box.setAttribute('aria-label', 'Favourite ' + li.dataset.title)
-  box.onchange = () => {
-    paint()
-    try { localStorage.setItem(key, JSON.stringify(picked().map(li => li.dataset.n))) } catch {}
+function toggle(card) {
+  const n = card.dataset.n
+  if (!saved.delete(n)) saved.add(n)
+  try { localStorage.setItem(key, JSON.stringify([...saved])) } catch {}
+  paint()
+}
+function filter(on) {
+  shortlist = on
+  paint()
+  const top = $('main').offsetTop
+  if (scrollY > top) scrollTo(0, top)
+}
+function size(mode) {
+  document.body.classList.toggle('mobile', mode === 'mobile')
+  for (const b of document.querySelectorAll('[data-size]')) b.setAttribute('aria-pressed', b.dataset.size === mode)
+  for (const card of cards) {
+    const img = card.querySelector('img')
+    img.src = img.dataset[mode]
   }
 }
-button.onclick = async () => {
-  const text = 'My favourite STA website designs:\n' + picked().map(li => li.dataset.n + ' ' + li.dataset.title).join('\n')
-  try { await navigator.clipboard.writeText(text); button.textContent = 'Copied' }
+function preview(card) {
+  active = card
+  const n = document.createElement('b')
+  n.textContent = card.dataset.n
+  $('#name').replaceChildren(n, card.dataset.title)
+  const url = card.querySelector('.shot').href
+  $('#direct').href = url
+  // A new frame each time, so stepping through designs doesn't fill the browser history.
+  const frame = document.createElement('iframe')
+  frame.title = card.dataset.title
+  frame.src = url
+  // Meetup, Facebook and others refuse to load in a frame, so open outside links in a new tab.
+  frame.onload = () => frame.contentDocument?.addEventListener('click', e => {
+    const a = e.target.closest?.('a[href]')
+    if (!a) return
+    const to = new URL(a.getAttribute('href'), a.baseURI)
+    if (/^http/.test(to.protocol) && to.origin !== location.origin) {
+      a.setAttribute('target', '_blank')
+      a.setAttribute('rel', 'noopener')
+    }
+  }, true)
+  $('.stage').replaceChildren(frame)
+  if (!dialog.open) dialog.showModal()
+  paint()
+}
+function step(by) {
+  let i = cards.indexOf(active)
+  do { i = (i + by + cards.length) % cards.length }
+  while (shortlist && saved.size && !saved.has(cards[i].dataset.n))
+  preview(cards[i])
+}
+for (const card of cards) {
+  for (const a of card.querySelectorAll('.shot, h2 a')) a.onclick = e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    preview(card)
+  }
+  card.querySelector('.star').onclick = () => toggle(card)
+}
+$('#all').onclick = $('#empty button').onclick = () => filter(false)
+$('#saved').onclick = () => filter(true)
+$('#copy').onclick = async () => {
+  const text = 'My STA website shortlist:\n' + cards.filter(c => saved.has(c.dataset.n)).map(c => c.dataset.n + ' ' + c.dataset.title).join('\n')
+  try { await navigator.clipboard.writeText(text); $('#copy').textContent = 'Copied' }
   catch { prompt('Copy this list:', text) }
 }
+$('dialog .star').onclick = () => toggle(active)
+for (const b of document.querySelectorAll('[data-size]')) b.onclick = () => size(b.dataset.size)
+$('#prev').onclick = () => step(-1)
+$('#following').onclick = () => step(1)
+$('#close').onclick = () => dialog.close()
+dialog.onclose = () => {
+  if (dialog.open) return // Already reopened on another design.
+  $('.stage').replaceChildren()
+  active = null
+}
+document.addEventListener('keydown', e => {
+  if (!dialog.open) return
+  if (e.key === 'ArrowLeft') step(-1)
+  if (e.key === 'ArrowRight') step(1)
+})
 paint()
 </script>
 </body>
