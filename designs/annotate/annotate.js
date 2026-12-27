@@ -725,7 +725,7 @@
         if (q[i].t === "put" && !(sync.inflight && sync.inflight.key === q[i].key)) {
           q[i].f = q[i].f.indexOf("*") >= 0 || op.f.indexOf("*") >= 0 ? ["*"]
             : q[i].f.concat(op.f.filter(function (f) { return q[i].f.indexOf(f) < 0; }));
-          writeQueue(q); syncChanged(); scheduleFlush(0);
+          writeQueue(q); syncChanged(); scheduleSave();
           return;
         }
         break;
@@ -734,7 +734,7 @@
     q.push(op);
     writeQueue(q);
     syncChanged();
-    scheduleFlush(0);
+    scheduleSave();
   }
   function remotePut(c, fields) {
     // Private notes never reach the wire.
@@ -753,7 +753,7 @@
     q.push({ t: "del", id: id, key: idemKey(), nb: Date.now() + (holdMs || 0) });
     writeQueue(q);
     syncChanged();
-    scheduleFlush(0);
+    scheduleSave();
   }
   // Undo of a delete: cancel the held DELETE if it has not been sent;
   // otherwise re-create (a tombstoned id answers 410 and is dropped).
@@ -768,7 +768,7 @@
     writeQueue(q);
     if (!cancelled) remotePut(c, ["*"]);
     syncChanged();
-    scheduleFlush(0);
+    scheduleSave();
   }
 
   function dispatch(name, detail) {
@@ -942,7 +942,7 @@
     if (booted) { loadData(); renderFooter(); }
   }
   function stopSync() {
-    clearTimeout(sync.timer); clearTimeout(sync.pollTimer);
+    clearTimeout(sync.timer); clearTimeout(sync.pollTimer); clearTimeout(sync.saveTimer);
     sync.controllers.forEach(function (c) { c.abort(); });
     sync.controllers.clear();
     settleWaiters(new Error(tx("Sync stopped")));
@@ -956,6 +956,12 @@
     }, function () { networkFailure(); });
   }
 
+  // Changed for STA: with "autosave" set, changes wait and go up together.
+  function scheduleSave() {
+    var every = Number(globalConfig.autosave) || 0;
+    if (!every) return scheduleFlush(0);
+    if (!sync.saveTimer) sync.saveTimer = setTimeout(function () { sync.saveTimer = 0; scheduleFlush(0); }, every);
+  }
   function scheduleFlush(delay) {
     if (!REMOTE || destroyed) return;
     clearTimeout(sync.timer);
@@ -2563,7 +2569,9 @@
     ensureHost().appendChild(wrap);
     var releaseTrap = trapFocus(wrap);
     function done() {
-      state.author = input.value.trim() || tx("Anonymous");
+      // Changed for STA: the name is how the inbox knows whose comments are whose.
+      if (!input.value.trim()) { input.focus(); return; }
+      state.author = input.value.trim().slice(0, 80);
       store.set("an-author", state.author);
       releaseTrap();
       wrap.remove();
@@ -3021,7 +3029,7 @@
     });
     if (REMOTE) {
       // Poll only while the page is visible; catch up as soon as it is.
-      listen(document, "visibilitychange", function () { if (!document.hidden) poll(); });
+      listen(document, "visibilitychange", function () { if (document.hidden) scheduleFlush(0); else poll(); });   // Changed for STA: leaving the page sends what is waiting
       listen(window, "online", function () { sync.failures = 0; scheduleFlush(0); poll(); });
     }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(renderAll, 60); });
@@ -3693,8 +3701,7 @@
   var submitting = null, postController = null;
   function submitFeedback() {
     if (submitting) return submitting;
-    // Changed for STA: send the comments on every design, not only the open one.
-    var payload = buildExportPayload(false, "site");
+    var payload = buildExportPayload();
     var endpoint;
     try { endpoint = new URL(CFG.postUrl, location.href); } catch (e) {}
     if (!CFG.postUrl || !endpoint || !/^https?:$/.test(endpoint.protocol)) return Promise.reject(new Error("Configure an HTTP(S) postUrl first"));
@@ -3949,7 +3956,8 @@
       // The pulse asks for action; in a synced review there is none to take.
       el("button", { class: "an-fbtn" + (n && !REMOTE ? " an-pulse" : ""), title: tx("Download comments as JSON"), onclick: exportComments }, iconLabel(ICONS.download, tx("<span>Download</span>"))),
       el("button", { class: "an-fbtn", title: tx("Copy comments as JSON"), "aria-label": tx("Copy comments as JSON"), onclick: copyComments }, iconLabel(ICONS.copy, tx("<span>Copy</span>"))),
-      CFG.postUrl ? el("button", { class: "an-fbtn", text: tx("Send feedback"), onclick: function () { submitAll().catch(function () {}); } }) : null,
+      // Changed for STA: also shown when comments sync.
+      CFG.postUrl || REMOTE ? el("button", { class: "an-fbtn", text: tx("Send feedback"), onclick: function () { submitAll().catch(function () {}); } }) : null,
       canShare ? el("button", { class: "an-fbtn", title: tx("Send comments to {dest}", { dest: state.share }), onclick: shareComments }, iconLabel(ICONS.share, tx("<span>Share</span>"))) : null,
       el("button", { class: "an-fbtn", onclick: pickImportFile }, iconLabel(ICONS.upload, tx("<span>Import</span>"))),
     ]));
