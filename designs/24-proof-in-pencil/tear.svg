@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="21" viewBox="0 0 600 21">
+<filter id="edge" width="110%" height="150%" x="-5%" y="-25%">
+<feTurbulence type="fractalNoise" baseFrequency=".12 .53" numOctaves="4" result="noise" stitchTiles="stitch"/>
+<feDisplacementMap scale="9" in="SourceGraphic" in2="noise" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<path filter="url(#edge)" fill="#fffef8" d="M-12 10H2L36 7l26 3 20-4 26 5 9-1 12 5 47-6 35 4 43-4 29 2 48-6 15 1 18 4 43 2 22 3 9-4 11 2 36-3 29 3 36-5 33 3 17-1h25v26H-12Z"/>
+</svg>

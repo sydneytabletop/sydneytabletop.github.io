@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150" fill="#303f26">
+  <defs>
+    <path id="top" d="M19 75a56 56 0 0 1 112 0"/>
+    <path id="bottom" d="M10 75a65 65 0 0 0 130 0"/>
+    <pattern id="etch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path stroke="#303f26" stroke-width="1.15" d="M1 0v3"/></pattern>
+    <path id="spark" d="M0-6Q.8-.6 4.6 0 .8.6 0 6-.8.6-4.6 0-.8-.6 0-6"/>
+    <g id="branch">
+      <path d="M47 106Q32 94 37 71" fill="none" stroke="#303f26" stroke-width="1.2"/>
+      <path d="M37 80q-8-10 3-20 1 10-3 20M36 85q-10-4-9-14 9 6 9 14M36 89q1-12 10-15-3 10-10 15M39 96q-10-2-11-13 8 5 11 13M40 97q-3-7 6-15 0 10-6 15M45 105q-9 0-13-10 9 3 13 10M45 103q-4-6 2-13 2 8-2 13"/>
+    </g>
+  </defs>
+  <circle cx="75" cy="75" r="75" fill="#e0e6c4"/>
+  <g fill="none" stroke="#303f26">
+    <circle cx="75" cy="75" r="71"/>
+    <circle cx="75" cy="75" r="50" stroke-width=".85"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="11.3" font-weight="bold" letter-spacing="2.25" text-anchor="middle">
+    <text><textPath href="#top" startOffset="50%">MADE IN SYDNEY</textPath></text>
+    <text><textPath href="#bottom" startOffset="50%">PLAYED TOGETHER</textPath></text>
+  </g>
+  <use href="#spark" x="15" y="75"/><use href="#spark" x="135" y="75"/>
+  <use href="#branch"/><use href="#branch" transform="translate(150) scale(-1 1)"/>
+  <use href="#spark" x="52" y="55"/><use href="#spark" x="101" y="52"/>
+  <path d="m60 43-8-7 6 9zm30 0 8-7-6 9zM74 37l1-10 1 10z"/>
+  <g stroke="#303f26" stroke-width="2" stroke-linejoin="round" fill="#e0e6c4">
+    <circle cx="75" cy="55" r="13.5"/>
+    <path d="M67 71q0 15-11 22c2 6 35 6 38 0q-11-7-11-22Z"/>
+    <path d="M64 66q11 2.5 22 0c4-.5 5 5 0 6q-11 2.5-22 0c-5-1-4-6 0-6Z"/>
+    <path d="M55 97q20 5 40 0c2 0 5 6 4 9q-24 6.5-48 0c-1-3 2-9 4-9Z"/>
+    <path d="M57 92q18 4 36 0c4-.8 5 5 0 6q-18 4-36 0c-5-1-4-6 0-6Z"/>
+  </g>
+  <path fill="url(#etch)" d="M76 42a13 13 0 0 1 6 25H66l-4-9Q81 64 76 42M75 74h8l2 10 8 9-25 1q7-4 7-20M70 100l25-2 4 8-35 3z"/>
+  <path d="M86 47q0 16-18 17l6 3 9-1 5-6 1-5zm-6 27q1 14 6 19l7-1-10-15-1-4zm-16 0 21 1-3 2H67zm3 25 31 5-2-6zm-16 6q22 4 48 0v2q-24 7-48 0z"/>
+  <path fill="none" stroke="#303f26" stroke-linecap="round" stroke-width="1.5" d="M65 53q1-6 7-7M71 80q-1 6-5 10M56 103l4 1"/>
+</svg>
