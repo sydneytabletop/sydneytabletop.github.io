@@ -72,4 +72,5 @@ const say={1:'January: Fortress on Wednesday the 13th, Game Plus on Tuesday the 
 document.querySelectorAll('.man button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,on=b.getAttribute('aria-pressed')!=='true';document.querySelectorAll('.man button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));
  document.querySelectorAll('.ev li').forEach(l=>l.classList.toggle('on',on&&+l.dataset.m===k));
  $('#month').textContent=!on?'Pick a month, or read straight down the list.':say[k]||L[k-1]+' isn’t listed yet. Expect the second Wednesday and the last Tuesday, as usual.'});
-</script></body></html>
+</script><script src="../annotate/annotate.js" data-project="sta-designs" data-page="17-old-games" data-theme="light" data-accent="#1c4f8c" data-note="Tell us what you like and what puts you off. Your comments stay in this browser until you send them. When you’ve finished, press Download (or All pages, if you commented on more than one) and send the file to whoever shared this page with you." defer></script>
+</body></html>
